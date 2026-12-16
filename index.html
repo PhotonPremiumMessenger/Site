@@ -3,169 +3,210 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Анис — шаурма и фастфуд в Благовещенске. Семь филиалов, ежедневно с 09:00 до 23:00.">
-  <title>Анис — заказать шаурму в Благовещенске</title>
-  <link rel="stylesheet" href="styles.css?v=03b0525-fix1">
+  <meta name="theme-color" content="#1d1b19">
+  <meta name="description" content="Анис — шаурма и стритфуд в Благовещенске. Выбирай блюда, заказывай доставку или самовывоз из семи филиалов.">
+  <title>Анис — стритфуд с характером</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=ultimate-1">
+  <script src="app.js?v=ultimate-1" defer></script>
 </head>
 <body>
-<svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.2.9-4.5 4.4 1.1 6.2-5.5-2.9-5.5 2.9 1.1-6.2-4.5-4.4 6.2-.9L12 3Z"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h3l2 5-2.3 1.6a15 15 0 0 0 4.7 4.7L16 12l5 2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 5c0-1.1.9-2 2-2Z"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
-  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.7"/><circle cx="17.5" cy="18" r="1.7"/></symbol>
-  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M9 20v-5h6v5"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-</svg>
+  <a class="skip-link" href="#main">К основному содержимому</a>
 
-<div class="topline"><div class="container topline-inner"><span class="topline-side"><svg class="icon"><use href="#i-clock"/></svg>Ежедневно · 09:00–23:00</span><a class="topline-side" href="https://2gis.ru/blagoveshensk/branches/70000001065273323" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg>7 филиалов в Благовещенске</a></div></div>
-<header class="site-header">
-  <div class="container header-row">
-    <a class="brand" href="#top" aria-label="Анис — на главную">
-      <svg class="brand-mark" viewBox="0 0 52 52" role="img" aria-label="Временный знак Анис"><rect x="1" y="1" width="50" height="50" rx="16" fill="#e63b2e"/><path d="M10 10h8v8h-8zm16 0h8v8h-8zm16 0h-8v8h8zM10 26h8v8h-8zm16 0h8v8h-8zm16 0h-8v8h8zM10 42h8v-8h-8zm16 0h8v-8h-8zm16 0h-8v-8h8z" fill="#ffd34d"/></svg>
-      <span><span class="brand-name">анис</span><span class="brand-tagline">шаурма · стритфуд</span></span>
-    </a>
-    <nav class="main-nav" aria-label="Основная навигация"><a href="#menu">Меню</a><a href="#delivery">Доставка</a><a href="#branches">Адреса</a><a href="#faq">Вопросы</a></nav>
-    <div class="header-right"><a class="header-phone" href="tel:+79140436491"><svg class="icon"><use href="#i-phone"/></svg>+7 914 043-64-91</a><button class="btn btn-sm" type="button" data-open-cart><svg class="icon"><use href="#i-bag"/></svg>Корзина <span class="count" data-count>0</span></button><button class="menu-toggle" id="menuToggle" type="button" aria-controls="mobileNav" aria-expanded="false" aria-label="Открыть меню"><svg class="icon"><use href="#i-menu"/></svg></button></div>
-  </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация"><a href="#menu">Меню</a><a href="#delivery">Доставка</a><a href="#branches">Адреса филиалов</a><a href="#faq">Вопросы и ответы</a><a href="tel:+79140436491">Позвонить: +7 914 043-64-91</a></nav>
-</header>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.2.9-4.5 4.4 1.1 6.2-5.5-2.9-5.5 2.9 1.1-6.2-4.5-4.4 6.2-.9L12 3Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h3l2 5-2.3 1.6a15 15 0 0 0 4.7 4.7L16 12l5 2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 5c0-1.1.9-2 2-2Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.7"/><circle cx="17.5" cy="18" r="1.7"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M9 20v-5h6v5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22a8 8 0 0 0 8-8c0-3.4-2.4-6.4-5.3-9.7-.2 2.5-1.2 4-2.4 4.9C11.9 5.8 9.4 3 7 2c.5 4.3-3 7.4-3 12a8 8 0 0 0 8 8Z"/><path d="M12 22a4 4 0 0 0 4-4c0-1.6-1.1-3.1-2.7-4.8-.1 1.4-.7 2.2-1.4 2.7-.2-1.8-1.6-3.1-3-3.8.3 2.1-1 3.6-1 5.9a4 4 0 0 0 4.1 4Z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c-9 0-14 4-14 11a5 5 0 0 0 5 5c7 0 10-7 9-16Z"/><path d="M4 21c3-5 7-8 12-11"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.5 7 7 3-7 2-1.5 8-2-8-7-2 7-3 2-7Z"/></symbol>
+  </svg>
 
-<main id="top">
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="hero-copy reveal"><span class="eyebrow">Шаурма и стритфуд в Благовещенске</span><h1 id="heroTitle">Сочная шаурма.<br><span>Большой вкус.</span></h1><p class="hero-lead">Горячий лаваш, нежная курица и щедрая начинка. Закажи доставку или забери любимое в ближайшем филиале.</p><div class="hero-actions"><a class="btn" href="#menu">Выбрать блюдо <svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn btn-outline" href="tel:+79140436491"><svg class="icon"><use href="#i-phone"/></svg>Позвонить</a></div><div class="order-mode-picker" role="group" aria-label="Как получить заказ"><span>Как получить?</span><button class="mode-pill active" type="button" data-mode-option="delivery" aria-pressed="true"><svg class="icon"><use href="#i-truck"/></svg>Доставка</button><button class="mode-pill" type="button" data-mode-option="pickup" aria-pressed="false"><svg class="icon"><use href="#i-store"/></svg>Самовывоз</button></div><div class="hero-meta"><span><svg class="icon"><use href="#i-truck"/></svg>Бесплатно от 1 500 ₽</span><span><svg class="icon"><use href="#i-check"/></svg>7 точек в городе</span></div></div>
-    <div class="hero-image-wrap"><img class="hero-image" src="images/anis-hero.jpg" alt="Иллюстрация сочной шаурмы с курицей"><div class="hero-rating"><svg class="icon"><use href="#i-star"/></svg><div><strong>4,9 из 5</strong><small>890 оценок в 2ГИС</small></div></div></div>
-  </section>
-
-  <section class="benefit-strip" aria-label="Преимущества"><div class="container benefit-grid"><div class="benefit"><span class="benefit-icon"><svg class="icon"><use href="#i-truck"/></svg></span><span><strong>Бесплатная доставка</strong><small>от 1 500 ₽</small></span></div><div class="benefit"><span class="benefit-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span><strong>Открыты каждый день</strong><small>с 09:00 до 23:00</small></span></div><div class="benefit"><span class="benefit-icon"><svg class="icon"><use href="#i-store"/></svg></span><span><strong>Самовывоз</strong><small>7 филиалов по городу</small></span></div><div class="benefit"><span class="benefit-icon"><svg class="icon"><use href="#i-star"/></svg></span><span><strong>Высокая оценка</strong><small>4,9 в 2ГИС</small></span></div></div></section>
-
-  <section class="section menu-section" id="menu">
-    <div class="container">
-      <div class="section-heading reveal"><div><span class="eyebrow">Выбирай и добавляй</span><h2>Меню «Анис»</h2></div><p>Нажми «Добавить» у блюда — корзина посчитает заказ и покажет, сколько осталось до бесплатной доставки.</p></div>
-      <div class="menu-tools"><div class="category-list" role="group" aria-label="Категории меню"><button class="category active" type="button" data-filter="all" aria-pressed="true">Хиты</button><button class="category" type="button" data-filter="shawarma" aria-pressed="false">Шаурма</button><button class="category" type="button" data-filter="snack" aria-pressed="false">Закуски</button><button class="category" type="button" data-filter="drink" aria-pressed="false">Напитки</button><button class="category" type="button" data-filter="extra" aria-pressed="false">Добавки</button></div><label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="menuSearch" type="search" placeholder="Найти в меню" aria-label="Поиск по меню"></label></div>
-      <div class="results-count" id="resultsCount" aria-live="polite"></div><div class="product-grid" id="productGrid"></div>
-      <p class="menu-note">В демо показана часть меню. Цены и состав блюд взяты из открытой карточки 2ГИС и требуют подтверждения перед запуском.</p>
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span class="announcement-message"><svg class="icon"><use href="#i-clock"/></svg> Каждый день · с 09:00 до 23:00</span>
+      <a class="announcement-link" href="https://2gis.ru/blagoveshensk/branches/70000001065273323" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg> 7 точек в Благовещенске</a>
     </div>
-  </section>
+  </div>
 
-  <section class="container" aria-label="О мега-шаурме"><div class="promo-band reveal"><div class="promo-copy"><span class="eyebrow">Большой аппетит?</span><h2>Мега-шаурма — когда обычной мало</h2><p>650 граммов щедрой начинки, сочной курицы и фирменного вкуса. Добавь в заказ одним нажатием.</p><button class="btn btn-yellow" type="button" data-quick-add="mega">Добавить · 600 ₽ <svg class="icon"><use href="#i-plus"/></svg></button></div><div class="promo-art"><img src="images/anis-hero.jpg" alt="Иллюстрация мега-шаурмы"></div></div></section>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Анис — на главную">
+        <svg class="brand-symbol" viewBox="0 0 54 54" role="img" aria-label="Временный фирменный знак Анис">
+          <rect x="1" y="1" width="52" height="52" rx="17" fill="#e54232"/>
+          <path d="M10 10h9v9h-9zm17 0h9v9h-9zm17 0h-8v9h8zM10 27h9v9h-9zm17 0h9v9h-9zm17 0h-8v9h8zM10 44h9v-8h-9zm17 0h9v-8h-9zm17 0h-8v-8h8z" fill="#ffd04c"/>
+          <circle cx="27" cy="27" r="3" fill="#fff"/>
+        </svg>
+        <span class="brand-copy"><span class="brand-title">анис</span><span class="brand-caption">шаурма · стритфуд</span></span>
+      </a>
 
-  <section class="section ordering-section" id="delivery"><div class="container"><div class="section-heading reveal"><div><span class="eyebrow">Всё просто</span><h2>Как оформить заказ</h2></div><p>Заказ формируется на сайте, а подтверждение и детали доставки менеджер уточнит в Telegram.</p></div><div class="steps-grid"><article class="step-card reveal"><span class="step-number">01</span><h3>Выбери блюда</h3><p>Добавляй шаурму, закуски и напитки — количество и сумма видны в корзине.</p></article><article class="step-card reveal"><span class="step-number">02</span><h3>Укажи получение</h3><p>Доставка по адресу или самовывоз из удобного филиала.</p></article><article class="step-card reveal"><span class="step-number">03</span><h3>Отправь в Telegram</h3><p>Проверь готовый текст заказа, отправь менеджеру и дождись подтверждения.</p></article></div></div></section>
+      <nav class="desktop-nav" aria-label="Главная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#branches">Филиалы</a>
+        <a href="#about">О нас</a>
+      </nav>
 
-  <section class="section branch-section" id="branches"><div class="container"><div class="section-heading reveal"><div><span class="eyebrow">Мы рядом</span><h2>Выбери филиал</h2></div><p>Все семь адресов. Нажми на нужный — откроется карточка места в 2ГИС.</p></div><div class="branch-grid" id="branchGrid"></div></div></section>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79140436491"><svg class="icon"><use href="#i-phone"/></svg><span>+7 914 043-64-91</span></a>
+        <button class="button button-primary header-cart" type="button" data-open-cart>
+          <svg class="icon"><use href="#i-bag"/></svg><span>Корзина</span><span class="cart-count" data-cart-count>0</span>
+        </button>
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация">
+      <a href="#menu">Меню</a><a href="#delivery">Доставка</a><a href="#branches">Филиалы</a><a href="#about">О нас</a><a href="tel:+79140436491">Позвонить: +7 914 043-64-91</a>
+    </nav>
+  </header>
 
-  <section class="section"><div class="container"><div class="reputation reveal"><div class="reputation-score"><svg class="icon"><use href="#i-star"/></svg><div><strong>4,9</strong><span>890 оценок в 2ГИС</span></div></div><div class="reputation-copy"><p>Спасибо, что выбираете «Анис».</p><small>Гости отмечают большие порции и любимую сырную и мексиканскую шаурму. <a class="text-link" href="https://2gis.ru/blagoveshensk/firm/70000001065273324/tab/reviews" target="_blank" rel="noopener">Читать отзывы <svg class="icon"><use href="#i-arrow"/></svg></a></small></div></div></div></section>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-kicker"><span class="kicker-line"></span> Стритфуд с характером</div>
+          <h1 id="heroTitle">Сочно.<br>Щедро.<br><span>По-настоящему.</span></h1>
+          <p class="hero-description">Горячий лаваш, нежная курица, щедрая начинка. Выбирай любимое — привезём или приготовим к самовывозу.</p>
+          <div class="hero-buttons">
+            <a class="button button-yellow" href="#menu">Выбрать блюдо <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a class="button button-ghost" href="tel:+79140436491"><svg class="icon"><use href="#i-phone"/></svg> Позвонить</a>
+          </div>
+          <div class="fulfilment-picker" role="group" aria-label="Как получить заказ">
+            <span class="fulfilment-label">Как получить?</span>
+            <button class="fulfilment-option is-active" type="button" data-mode-option="delivery" aria-pressed="true"><svg class="icon"><use href="#i-truck"/></svg>Доставка</button>
+            <button class="fulfilment-option" type="button" data-mode-option="pickup" aria-pressed="false"><svg class="icon"><use href="#i-store"/></svg>Самовывоз</button>
+          </div>
+          <div class="hero-facts">
+            <span><svg class="icon"><use href="#i-truck"/></svg> Бесплатно от 1 500 ₽</span>
+            <span><svg class="icon"><use href="#i-star"/></svg> 4,9 в 2ГИС</span>
+          </div>
+        </div>
+        <div class="hero-art reveal">
+          <div class="hero-image-frame"><img class="hero-image" src="images/anis-hero.jpg" alt="Иллюстрация шаурмы с курицей, овощами и соусом" fetchpriority="high"></div>
+          <div class="hero-rating-card"><svg class="icon"><use href="#i-star"/></svg><span><strong>4,9 / 5</strong><small>890 оценок в 2ГИС</small></span></div>
+          <div class="hero-caption"><span class="caption-dot"></span> Вкус, за которым возвращаются</div>
+          <div class="hero-sticker" aria-hidden="true"><span>СОЧНО</span><svg class="icon"><use href="#i-spark"/></svg><span>ЩЕДРО</span></div>
+        </div>
+      </div>
+      <div class="hero-checker" aria-hidden="true"></div>
+    </section>
 
-  <section class="section faq-section" id="faq"><div class="container faq-layout"><div class="faq-intro reveal"><span class="eyebrow">Подскажем заранее</span><h2>Частые вопросы</h2><p>Не нашли ответ? Свяжитесь с нами — поможем с заказом.</p><a class="btn btn-outline" href="tel:+79140436491"><svg class="icon"><use href="#i-phone"/></svg>Позвонить</a></div><div class="faq-list"><details class="faq-item reveal"><summary>Когда доставка бесплатная?<span class="faq-plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>В карточке 2ГИС указана бесплатная доставка от 1 500 ₽. Зону доставки и время подтвердит менеджер.</p></details><details class="faq-item reveal"><summary>Можно забрать заказ самому?<span class="faq-plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Да. Выбери «Самовывоз» при оформлении и укажи филиал. Все адреса есть в разделе «Филиалы».</p></details><details class="faq-item reveal"><summary>Во сколько работает «Анис»?<span class="faq-plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Ежедневно с 09:00 до 23:00. Перед поездкой проверь часы выбранной точки в 2ГИС.</p></details><details class="faq-item reveal"><summary>Заказ отправляется автоматически?<span class="faq-plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Нет. Сайт подготовит текст заказа и откроет Telegram. Его нужно вручную отправить менеджеру, который подтвердит детали.</p></details><details class="faq-item reveal"><summary>Как можно оплатить?<span class="faq-plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>В карточке 2ГИС указаны карта, наличные, перевод и QR-оплата. Уточни доступный способ при подтверждении.</p></details></div></div></section>
-</main>
+    <section class="quick-facts" aria-label="Преимущества">
+      <div class="container quick-facts-grid">
+        <article class="quick-fact"><span class="fact-icon"><svg class="icon"><use href="#i-truck"/></svg></span><span><strong>Доставка бесплатно</strong><small>при заказе от 1 500 ₽</small></span></article>
+        <article class="quick-fact"><span class="fact-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span><strong>Открыты ежедневно</strong><small>с 09:00 до 23:00</small></span></article>
+        <article class="quick-fact"><span class="fact-icon"><svg class="icon"><use href="#i-store"/></svg></span><span><strong>Забирай сам</strong><small>7 филиалов по городу</small></span></article>
+        <article class="quick-fact"><span class="fact-icon"><svg class="icon"><use href="#i-star"/></svg></span><span><strong>Гости выбирают нас</strong><small>рейтинг 4,9 в 2ГИС</small></span></article>
+      </div>
+    </section>
 
-<footer class="site-footer"><div class="container footer-row"><div><a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 52 52" aria-hidden="true"><rect x="1" y="1" width="50" height="50" rx="16" fill="#e63b2e"/><path d="M10 10h8v8h-8zm16 0h8v8h-8zm16 0h-8v8h8zM10 26h8v8h-8zm16 0h8v8h-8zm16 0h-8v8h8zM10 42h8v-8h-8zm16 0h8v-8h-8zm16 0h-8v-8h8z" fill="#ffd34d"/></svg><span><span class="brand-name">анис</span><span class="brand-tagline">шаурма · стритфуд</span></span></a><p class="footer-copy">Демо-сайт. Фото блюд — иллюстрации, а не фотографии продукции «Аниса». Логотип временный. Меню, цены и условия уточнить у владельца.</p></div><div class="footer-links"><a href="tel:+79140436491"><svg class="icon"><use href="#i-phone"/></svg>+7 914 043-64-91</a><a href="https://t.me/+79140436491" target="_blank" rel="noopener">Telegram</a><a href="https://2gis.ru/blagoveshensk/firm/70000001065273324" target="_blank" rel="noopener">2ГИС</a></div></div></footer>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track">
+      <span>Горячий лаваш <svg class="icon"><use href="#i-spark"/></svg> Щедрая начинка <svg class="icon"><use href="#i-spark"/></svg> Сочный стритфуд <svg class="icon"><use href="#i-spark"/></svg> Анис · Благовещенск <svg class="icon"><use href="#i-spark"/></svg></span>
+      <span>Горячий лаваш <svg class="icon"><use href="#i-spark"/></svg> Щедрая начинка <svg class="icon"><use href="#i-spark"/></svg> Сочный стритфуд <svg class="icon"><use href="#i-spark"/></svg> Анис · Благовещенск <svg class="icon"><use href="#i-spark"/></svg></span>
+    </div></div>
 
-<nav class="mobile-actions" aria-label="Быстрые действия"><a href="#menu"><svg class="icon"><use href="#i-arrow"/></svg>Меню</a><button type="button" data-open-cart><svg class="icon"><use href="#i-bag"/></svg>Корзина <span class="count" data-count>0</span><strong data-total>0 ₽</strong></button></nav>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="product-backdrop" id="productBackdrop" aria-hidden="true"><section class="product-dialog" role="dialog" aria-modal="true" aria-labelledby="productDetailName"><button class="product-close" type="button" data-close-product aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button><img id="productDetailImage" src="" alt=""><div class="product-detail-copy"><span class="eyebrow" id="productDetailTag">Из меню</span><h2 id="productDetailName"></h2><p id="productDetailDescription"></p><div class="product-detail-bottom"><strong id="productDetailPrice"></strong><button class="btn" id="productDetailAdd" type="button">Добавить в корзину <svg class="icon"><use href="#i-plus"/></svg></button></div></div></section></div>
-<div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"><aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="cart-header"><h2 id="cartTitle">Ваш заказ</h2><button class="close-btn" type="button" data-close-cart aria-label="Закрыть корзину"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="cartContent"></div><div id="orderArea" class="hidden"><form class="order-form" id="orderForm"><div class="form-field"><label>Как получить заказ?</label><div class="choice-row"><label class="choice"><input name="mode" type="radio" value="delivery" checked><span><svg class="icon"><use href="#i-truck"/></svg>Доставка</span></label><label class="choice"><input name="mode" type="radio" value="pickup"><span><svg class="icon"><use href="#i-store"/></svg>Самовывоз</span></label></div></div><div class="form-field hidden" id="branchField"><label for="branchSelect">Филиал</label><select id="branchSelect" name="branch"></select></div><div class="form-row"><div class="form-field"><label for="customerName">Ваше имя</label><input id="customerName" name="name" autocomplete="name" placeholder="Имя" required></div><div class="form-field"><label for="customerPhone">Телефон</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></div></div><div class="form-field" id="addressField"><label for="customerAddress">Адрес доставки</label><input id="customerAddress" name="address" placeholder="Улица, дом, квартира" required></div><div class="form-field"><label for="orderComment">Комментарий</label><textarea id="orderComment" name="comment" placeholder="Подъезд, домофон, пожелания"></textarea></div><button class="btn" type="submit">Продолжить в Telegram <svg class="icon"><use href="#i-arrow"/></svg></button><p class="form-note">Откроется готовый текст заказа. Чтобы менеджер получил заявку, отправьте сообщение в Telegram вручную. Сумму доставки и время подтвердят в чате.</p></form></div></aside></div>
+    <section class="menu-section section" id="menu" aria-labelledby="menuTitle">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">Всё самое любимое</span><h2 id="menuTitle">Выбирай вкус</h2></div>
+          <p>Нажми на фото, чтобы посмотреть блюдо, или добавь его сразу. Сумма заказа видна в корзине.</p>
+        </div>
+        <div class="menu-toolbar">
+          <div class="category-tabs" role="group" aria-label="Категории меню">
+            <button class="category-tab is-active" type="button" data-category="all" aria-pressed="true">Хиты</button>
+            <button class="category-tab" type="button" data-category="shawarma" aria-pressed="false">Шаурма</button>
+            <button class="category-tab" type="button" data-category="snack" aria-pressed="false">Закуски</button>
+            <button class="category-tab" type="button" data-category="drink" aria-pressed="false">Напитки</button>
+            <button class="category-tab" type="button" data-category="extra" aria-pressed="false">Добавки</button>
+          </div>
+          <label class="menu-search"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="menuSearch" placeholder="Найти блюдо" aria-label="Поиск по меню"><span class="search-shortcut">поиск</span></label>
+        </div>
+        <p class="menu-results" id="menuResults" aria-live="polite"></p>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="menu-disclaimer"><svg class="icon"><use href="#i-check"/></svg><span>В демо показана часть меню. Наличие и цены следует подтвердить у заведения перед публикацией.</span></div>
+      </div>
+    </section>
 
-<script>
-const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
-const MENU = [
-  {id:'mega',name:'Мега-шаурма',price:600,category:'shawarma',tag:'Хит',image:'images/anis-hero.jpg',alt:'Иллюстрация большой шаурмы',desc:'650 г · курица, овощи, чесночный и красный соус.'},
-  {id:'classic',name:'Стандартная шаурма',price:350,category:'shawarma',tag:'Классика',image:'images/anis-standard.jpg',alt:'Иллюстрация классической куриной шаурмы',desc:'Курица, свежие овощи и фирменные соусы.'},
-  {id:'chicken-cheese',name:'Чикен Чиз',price:350,category:'shawarma',tag:'Сырный вкус',image:'images/anis-cheese.jpg',alt:'Иллюстрация сырной шаурмы',desc:'Курица, сыр и мягкий сливочный соус.'},
-  {id:'mexican',name:'Мексиканская шаурма',price:400,category:'shawarma',tag:'Остренькая',image:'images/anis-mexican.jpg',alt:'Иллюстрация мексиканской шаурмы',desc:'Курица, халапеньо, аджика и чесночный соус.'},
-  {id:'village',name:'Деревенская шаурма',price:400,category:'shawarma',tag:'Сытная',image:'images/anis-village.jpg',alt:'Иллюстрация деревенской шаурмы с картофелем фри',desc:'Курица, картофель фри, овощи и маринованный огурчик.'},
-  {id:'doner',name:'Донер в лепёшке',price:350,category:'shawarma',tag:'В лепёшке',image:'images/anis-standard.jpg',alt:'Иллюстрация донера с курицей и овощами',desc:'Курица, овощи и соус в мягкой лепёшке.'},
-  {id:'plate',name:'Шаурма в тарелке',price:600,category:'shawarma',tag:'Большая порция',image:'images/anis-plate.jpg',alt:'Иллюстрация шаурмы в тарелке с картофелем и овощами',desc:'Сочная курица, овощи и соус без лаваша.'},
-  {id:'fries',name:'Картофель фри',price:200,category:'snack',tag:'Закуска',image:'images/anis-fries.jpg',alt:'Иллюстрация картофеля фри',desc:'Золотистый и хрустящий картофель.'},
-  {id:'nuggets',name:'Наггетсы',price:200,category:'snack',tag:'Закуска',image:'images/anis-fries.jpg',alt:'Иллюстрация куриных наггетсов',desc:'Курица в золотистой хрустящей панировке.'},
-  {id:'americano',name:'Американо',price:100,category:'drink',tag:'Кофе',image:'images/anis-drinks.jpg',alt:'Иллюстрация горячего кофе',desc:'Свежесваренный кофе с насыщенным ароматом.'},
-  {id:'tea',name:'Чай с лимоном',price:50,category:'drink',tag:'Горячий напиток',image:'images/anis-drinks.jpg',alt:'Иллюстрация чая с лимоном',desc:'Чёрный чай с лёгкой цитрусовой ноткой.'},
-  {id:'jalapeno',name:'Халапеньо',price:50,category:'extra',tag:'Добавка',image:'images/anis-mexican.jpg',alt:'Иллюстрация перца халапеньо',desc:'Маринованный перец для яркой остроты.'},
-  {id:'cheese-sauce',name:'Сырный соус',price:50,category:'extra',tag:'Добавка',image:'images/anis-cheese.jpg',alt:'Иллюстрация сырного соуса',desc:'Нежный соус с насыщенным сырным вкусом.'}
-];
-const BRANCHES = [
-  ['Амурская улица, 199/1','Основной · напротив салона МТС'],
-  ['50 лет Октября, 202','Благовещенск'],
-  ['Красноармейская улица, 112','Благовещенск'],
-  ['Улица Ленина, 39','Благовещенск'],
-  ['Игнатьевское шоссе, 16/4Б','Благовещенск'],
-  ['Зейская улица, 175/179','Киноцентр Благовещенск'],
-  ['Улица Шевченко, 85','ТЦ XL']
-];
-const CART_KEY='anis-order-v3';
-let cart={}; try { cart=JSON.parse(localStorage.getItem(CART_KEY)||'{}')||{}; } catch { cart={}; }
-let activeFilter='all', searchTerm='', selectedMode='delivery';
-const rub = value => new Intl.NumberFormat('ru-RU').format(value)+' ₽';
-const itemCount = () => Object.values(cart).reduce((sum,value)=>sum+value,0);
-const cartTotal = () => Object.entries(cart).reduce((sum,[id,count])=>sum+(MENU.find(item=>item.id===id)?.price||0)*count,0);
+    <section class="feature-wrap" aria-labelledby="featureTitle">
+      <div class="container">
+        <article class="feature-banner reveal">
+          <div class="feature-copy"><span class="feature-label"><svg class="icon"><use href="#i-flame"/></svg> Когда обычной мало</span><h2 id="featureTitle">Мега-шаурма.<br><span>Много вкуса.</span></h2><p>Внушительные 650 граммов начинки, сочная курица и фирменное сочетание соусов.</p><button class="button button-dark" type="button" data-quick-add="mega">Добавить в заказ · 600 ₽ <svg class="icon"><use href="#i-plus"/></svg></button></div>
+          <div class="feature-image"><img src="images/anis-hero.jpg" alt="Иллюстрация мега-шаурмы с щедрой начинкой" loading="lazy"><span class="feature-image-note">Хит меню · 650 г</span></div>
+          <div class="feature-checker" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
 
-function renderMenu(){
-  const base=MENU.filter(item=>activeFilter==='all'?(!searchTerm?['mega','classic','chicken-cheese','mexican'].includes(item.id):true):item.category===activeFilter);
-  const shown=base.filter(item=>!searchTerm||`${item.name} ${item.desc} ${item.tag}`.toLocaleLowerCase('ru').includes(searchTerm));
-  const resultText=shown.length===1?'1 блюдо':shown.length>1&&shown.length<5?`${shown.length} блюда`:`${shown.length} блюд`;
-  document.querySelector('#resultsCount').textContent=shown.length?`Показано ${resultText}`:'Ничего не найдено';
-  document.querySelector('#productGrid').innerHTML=shown.length?shown.map(item=>`<article class="product reveal"><button class="product-media product-open" type="button" data-product="${item.id}" aria-label="Подробнее: ${item.name}"><img src="${item.image}" alt="${item.alt}" loading="lazy"><span class="product-tag">${item.tag}</span></button><div class="product-body"><button class="product-name-button" type="button" data-product="${item.id}"><h3 class="product-title">${item.name}</h3></button><p class="product-desc">${item.desc}</p><div class="product-bottom"><strong class="product-price">${rub(item.price)}</strong><button class="add-btn" type="button" data-add="${item.id}" aria-label="Добавить ${item.name}">${icon('plus')}Добавить</button></div></div></article>`).join(''):'<div class="empty-state"><strong>Такого блюда не нашли</strong>Попробуй изменить запрос или открыть другую категорию.</div>';
-  observeReveals();
-}
-function openProduct(id){const item=MENU.find(product=>product.id===id);if(!item)return;document.querySelector('#productDetailImage').src=item.image;document.querySelector('#productDetailImage').alt=item.alt;document.querySelector('#productDetailName').textContent=item.name;document.querySelector('#productDetailDescription').textContent=item.desc;document.querySelector('#productDetailPrice').textContent=rub(item.price);document.querySelector('#productDetailTag').textContent=item.tag;document.querySelector('#productDetailAdd').dataset.add=item.id;const modal=document.querySelector('#productBackdrop');modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('no-scroll');}
-function closeProduct(){const modal=document.querySelector('#productBackdrop');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');if(!document.querySelector('#cartBackdrop').classList.contains('open'))document.body.classList.remove('no-scroll');}
-function renderBranches(){
-  document.querySelector('#branchGrid').innerHTML=BRANCHES.map(([address,note])=>`<a class="branch-card reveal" href="https://2gis.ru/blagoveshensk/search/${encodeURIComponent(address)}" target="_blank" rel="noopener"><span class="branch-pin">${icon('pin')}</span><span class="branch-copy"><strong>${address}</strong><small>${note}</small></span><span class="branch-link">${icon('arrow')}</span></a>`).join('');
-  document.querySelector('#branchSelect').innerHTML=BRANCHES.map(([address])=>`<option value="${address}">${address}</option>`).join('');
-  observeReveals();
-}
-function renderCart(){
-  const total=cartTotal(),count=itemCount(),content=document.querySelector('#cartContent');
-  document.querySelectorAll('[data-count]').forEach(node=>node.textContent=count);
-  document.querySelectorAll('[data-total]').forEach(node=>node.textContent=rub(total));
-  document.querySelector('#orderArea').classList.toggle('hidden',count===0);
-  if(!count){content.innerHTML='<div class="cart-empty"><strong>Корзина пока пустая</strong>Выбери блюдо в меню — здесь появится состав заказа.<a href="#menu" data-close-cart>Перейти к меню →</a></div>';return;}
-  const remaining=Math.max(0,1500-total),progress=Math.min(100,total/1500*100);
-  const suggestions=remaining?MENU.filter(item=>item.category==='snack'&&!cart[item.id]).slice(0,2):[];
-  const suggestionHtml=suggestions.length?`<div class="cart-suggestions"><strong>Добавить к заказу</strong><div class="suggestion-row">${suggestions.map(item=>`<button type="button" data-add="${item.id}">${item.name} · ${rub(item.price)}</button>`).join('')}</div></div>`:'';
-  content.innerHTML=`<div>${Object.entries(cart).map(([id,quantity])=>{const item=MENU.find(product=>product.id===id);return `<div class="cart-item"><div><strong>${item.name}</strong><small>${rub(item.price)} за порцию</small></div><div class="quantity"><button type="button" data-dec="${id}" aria-label="Уменьшить количество">${icon('minus')}</button><span>${quantity}</span><button type="button" data-inc="${id}" aria-label="Увеличить количество">${icon('plus')}</button></div><strong class="cart-item-price">${rub(item.price*quantity)}</strong></div>`;}).join('')}</div>${suggestionHtml}<div class="delivery-progress"><div class="progress-label"><span>${remaining?`До бесплатной доставки ещё <strong>${rub(remaining)}</strong>`:'Бесплатная доставка доступна'}</span><b>${Math.round(progress)}%</b></div><div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div></div><div class="cart-total"><span>Итого за блюда</span><strong>${rub(total)}</strong></div>`;
-}
-function saveCart(){localStorage.setItem(CART_KEY,JSON.stringify(cart));renderCart();document.querySelectorAll('[data-count]').forEach(node=>{node.classList.remove('bump');void node.offsetWidth;node.classList.add('bump');});}
-function showToast(message){const toast=document.querySelector('#toast');toast.textContent=message;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),1800);}
-function openCart(){document.querySelector('#cartBackdrop').classList.add('open');document.querySelector('#cartBackdrop').setAttribute('aria-hidden','false');document.body.classList.add('no-scroll');renderCart();const mode=document.querySelector(`input[name="mode"][value="${selectedMode}"]`);mode.checked=true;mode.dispatchEvent(new Event('change'));}
-function closeCart(){document.querySelector('#cartBackdrop').classList.remove('open');document.querySelector('#cartBackdrop').setAttribute('aria-hidden','true');document.body.classList.remove('no-scroll');}
-function observeReveals(){const nodes=document.querySelectorAll('.reveal:not(.visible)');if(!('IntersectionObserver'in window)){nodes.forEach(node=>node.classList.add('visible'));return;}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.08});nodes.forEach(node=>observer.observe(node));}
+    <section class="how-section section" id="delivery" aria-labelledby="howTitle">
+      <div class="container">
+        <div class="section-heading section-heading-centered reveal"><div><span class="eyebrow">Понятно с первого раза</span><h2 id="howTitle">От выбора до заказа</h2></div><p>Собери корзину на сайте, а детали согласуй с менеджером в Telegram.</p></div>
+        <div class="steps-grid">
+          <article class="step-card reveal"><span class="step-number">01</span><div class="step-icon"><svg class="icon"><use href="#i-search"/></svg></div><h3>Выбери любимое</h3><p>Добавь шаурму, напиток или закуску. В корзине сразу увидишь итог.</p><span class="step-line"></span></article>
+          <article class="step-card reveal"><span class="step-number">02</span><div class="step-icon"><svg class="icon"><use href="#i-pin"/></svg></div><h3>Укажи получение</h3><p>Доставка по адресу или самовывоз из удобного филиала.</p><span class="step-line"></span></article>
+          <article class="step-card reveal"><span class="step-number">03</span><div class="step-icon"><svg class="icon"><use href="#i-check"/></svg></div><h3>Подтверди в Telegram</h3><p>Проверь готовый текст, отправь его менеджеру и дождись подтверждения.</p><span class="step-line"></span></article>
+        </div>
+      </div>
+    </section>
 
-document.addEventListener('click',event=>{
-  const add=event.target.closest('[data-add],[data-quick-add]');
-  if(add){const fromProductDialog=Boolean(add.closest('#productBackdrop'));const id=add.dataset.add||add.dataset.quickAdd;cart[id]=(cart[id]||0)+1;saveCart();if(fromProductDialog)closeProduct();const productButton=add.closest('.product')?.querySelector('.add-btn');if(productButton){productButton.classList.add('added');productButton.innerHTML=icon('check')+'Добавлено';clearTimeout(productButton.restoreTimer);productButton.restoreTimer=setTimeout(()=>{if(productButton.isConnected){productButton.classList.remove('added');productButton.innerHTML=icon('plus')+'Добавить';}},950);}showToast('Добавлено в корзину');return;}
-  const inc=event.target.closest('[data-inc]');if(inc){cart[inc.dataset.inc]=(cart[inc.dataset.inc]||0)+1;saveCart();return;}
-  const dec=event.target.closest('[data-dec]');if(dec){cart[dec.dataset.dec]--;if(cart[dec.dataset.dec]<=0)delete cart[dec.dataset.dec];saveCart();return;}
-  if(event.target.closest('[data-open-cart]'))openCart();
-  if(event.target.closest('[data-close-cart]'))closeCart();
-  if(event.target.id==='cartBackdrop')closeCart();
-  const productTrigger=event.target.closest('[data-product]');if(productTrigger){openProduct(productTrigger.dataset.product);return;}
-  if(event.target.closest('[data-close-product]')||event.target.id==='productBackdrop')closeProduct();
-  const modeChoice=event.target.closest('[data-mode-option]');if(modeChoice){selectedMode=modeChoice.dataset.modeOption;document.querySelectorAll('[data-mode-option]').forEach(button=>{const active=button===modeChoice;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});return;}
-  const filter=event.target.closest('[data-filter]');if(filter){activeFilter=filter.dataset.filter;document.querySelectorAll('.category').forEach(button=>{const selected=button===filter;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});renderMenu();}
-});
-document.querySelector('#menuSearch').addEventListener('input',event=>{searchTerm=event.currentTarget.value.trim().toLocaleLowerCase('ru');renderMenu();});
-document.querySelectorAll('input[name="mode"]').forEach(input=>input.addEventListener('change',()=>{if(!input.checked)return;selectedMode=input.value;const pickup=input.value==='pickup';document.querySelector('#branchField').classList.toggle('hidden',!pickup);document.querySelector('#addressField').classList.toggle('hidden',pickup);document.querySelector('#customerAddress').required=!pickup;document.querySelectorAll('[data-mode-option]').forEach(button=>{const active=button.dataset.modeOption===selectedMode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});}));
-document.querySelector('input[name="mode"]:checked').dispatchEvent(new Event('change'));
-document.querySelector('#orderForm').addEventListener('submit',event=>{
-  event.preventDefault();if(!itemCount())return;const data=new FormData(event.currentTarget),mode=data.get('mode');
-  const lines=Object.entries(cart).map(([id,quantity])=>{const item=MENU.find(product=>product.id===id);return `• ${item.name} × ${quantity} — ${rub(item.price*quantity)}`;}).join('\n');
-  const message=[`Здравствуйте! Хочу оформить заказ в «Анис».`,'',lines,'',`Итого за блюда: ${rub(cartTotal())}`,`Получение: ${mode==='pickup'?'самовывоз':'доставка'}`,mode==='pickup'?`Филиал: ${data.get('branch')}`:`Адрес: ${data.get('address')}`,`Имя: ${data.get('name')}`,`Телефон: ${data.get('phone')}`,data.get('comment')?`Комментарий: ${data.get('comment')}`:'','',`Подтвердите наличие, стоимость доставки и время, пожалуйста.`].filter(Boolean).join('\n');
-  window.open('https://t.me/share/url?url='+encodeURIComponent('https://2gis.ru/blagoveshensk/firm/70000001065273324')+'&text='+encodeURIComponent(message),'_blank','noopener');showToast('Откройте Telegram и отправьте заказ менеджеру');
-});
-const menuToggle=document.querySelector('#menuToggle'),mobileNav=document.querySelector('#mobileNav');
-menuToggle.addEventListener('click',()=>{const isOpen=mobileNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(isOpen));menuToggle.setAttribute('aria-label',isOpen?'Закрыть меню':'Открыть меню');});
-mobileNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mobileNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}));
-document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeCart();closeProduct();mobileNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}});
-renderMenu();renderBranches();renderCart();observeReveals();
-</script>
+    <section class="branches-section section" id="branches" aria-labelledby="branchesTitle">
+      <div class="container">
+        <div class="section-heading reveal"><div><span class="eyebrow">Семь точек по городу</span><h2 id="branchesTitle">Анис рядом</h2></div><p>Выбери адрес для самовывоза. Нажми на филиал — откроется карта 2ГИС.</p></div>
+        <div class="branches-layout">
+          <div class="branch-list" id="branchList"></div>
+          <aside class="branch-aside reveal"><div class="branch-aside-pattern" aria-hidden="true"></div><span class="aside-pin"><svg class="icon"><use href="#i-pin"/></svg></span><span class="eyebrow">Благовещенск</span><h3>Где бы ты ни был — мы близко.</h3><p>Главный филиал на Амурской, 199/1. Остальные адреса откроются в 2ГИС.</p><a class="button button-yellow" href="https://2gis.ru/blagoveshensk/branches/70000001065273323" target="_blank" rel="noopener">Открыть все филиалы <svg class="icon"><use href="#i-arrow"/></svg></a><small>Ежедневно · 09:00–23:00</small></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="social-section section" id="about">
+      <div class="container social-grid">
+        <div class="social-score reveal"><span class="score-star"><svg class="icon"><use href="#i-star"/></svg></span><strong>4,9</strong><span class="score-denom">/ 5</span><p>890 оценок в 2ГИС</p><a href="https://2gis.ru/blagoveshensk/firm/70000001065273324/tab/reviews" target="_blank" rel="noopener">Почитать отзывы <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        <div class="social-copy reveal"><span class="eyebrow">Спасибо, что выбираете нас</span><h2>Вкус города<br>собирает вместе.</h2><p>Гости отмечают сытные порции, сочную курицу и яркие сочетания. Мы собрали всё важное о «Анисе» в одном месте.</p><div class="social-tags"><span>Большие порции</span><span>Сырная шаурма</span><span>Мексиканская</span></div></div>
+      </div>
+    </section>
+
+    <section class="faq-section section" id="faq" aria-labelledby="faqTitle">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal"><span class="eyebrow">Поможем разобраться</span><h2 id="faqTitle">Частые вопросы</h2><p>Не нашли ответ? Позвони — подскажем по меню и оформлению.</p><a class="button button-outline" href="tel:+79140436491"><svg class="icon"><use href="#i-phone"/></svg> Позвонить</a></div>
+        <div class="faq-list">
+          <details class="faq-item reveal"><summary>Когда доставка бесплатная?<span class="faq-plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>В карточке 2ГИС указана бесплатная доставка от 1 500 ₽. Доступность по адресу и время подтвердит менеджер.</p></details>
+          <details class="faq-item reveal"><summary>Можно забрать заказ самому?<span class="faq-plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Да. Выбери «Самовывоз» в корзине и укажи удобный адрес из семи филиалов.</p></details>
+          <details class="faq-item reveal"><summary>Во сколько работает «Анис»?<span class="faq-plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Ежедневно с 09:00 до 23:00. Перед поездкой проверь часы конкретной точки в 2ГИС.</p></details>
+          <details class="faq-item reveal"><summary>Заказ сразу уходит в Telegram?<span class="faq-plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Нет. Сайт подготовит сообщение и откроет Telegram. Его нужно вручную отправить менеджеру, который подтвердит детали.</p></details>
+          <details class="faq-item reveal"><summary>Какие способы оплаты доступны?<span class="faq-plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>В карточке 2ГИС указаны карта, наличные, перевод и QR-оплата. Уточни доступный способ при подтверждении.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand-block"><a class="brand brand-inverse" href="#top"><svg class="brand-symbol" viewBox="0 0 54 54" aria-hidden="true"><rect x="1" y="1" width="52" height="52" rx="17" fill="#e54232"/><path d="M10 10h9v9h-9zm17 0h9v9h-9zm17 0h-8v9h8zM10 27h9v9h-9zm17 0h9v9h-9zm17 0h-8v9h8zM10 44h9v-8h-9zm17 0h9v-8h-9zm17 0h-8v-8h8z" fill="#ffd04c"/></svg><span class="brand-copy"><span class="brand-title">анис</span><span class="brand-caption">шаурма · стритфуд</span></span></a><p>Демо-сайт. Фото — иллюстрации, не реальные снимки блюд «Аниса». Знак временный; цены и состав меню необходимо подтвердить с владельцем.</p></div>
+      <div class="footer-contact"><span>Заказ и вопросы</span><a href="tel:+79140436491">+7 914 043-64-91</a><a href="https://t.me/+79140436491" target="_blank" rel="noopener">Telegram менеджера <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <div class="footer-links"><a href="#menu">Меню</a><a href="#branches">Филиалы</a><a href="https://2gis.ru/blagoveshensk/firm/70000001065273324" target="_blank" rel="noopener">Карточка в 2ГИС</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© Анис · Благовещенск</span><span>Подача заказа уточняется менеджером</span></div>
+  </footer>
+
+  <nav class="mobile-orderbar" aria-label="Быстрый заказ"><a href="#menu"><svg class="icon"><use href="#i-arrow"/></svg> Смотреть меню</a><button type="button" data-open-cart><svg class="icon"><use href="#i-bag"/></svg> Корзина <span class="cart-count" data-cart-count>0</span><strong data-cart-total>0 ₽</strong></button></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-layer" id="productModal" aria-hidden="true"><section class="product-dialog" role="dialog" aria-modal="true" aria-labelledby="productModalTitle"><button class="modal-close" type="button" data-close-product aria-label="Закрыть окно"><svg class="icon"><use href="#i-close"/></svg></button><div class="product-dialog-media"><img id="productModalImage" src="" alt=""></div><div class="product-dialog-info"><span class="product-modal-tag" id="productModalTag"></span><h2 id="productModalTitle"></h2><p id="productModalDescription"></p><div class="product-modal-bottom"><strong id="productModalPrice"></strong><button class="button button-primary" id="productModalAdd" type="button">Добавить в корзину <svg class="icon"><use href="#i-plus"/></svg></button></div></div></section></div>
+
+  <div class="modal-layer modal-layer-cart" id="cartModal" aria-hidden="true"><aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><header class="cart-drawer-header"><div><span class="eyebrow">Проверь перед отправкой</span><h2 id="cartTitle">Твой заказ</h2></div><button class="modal-close" type="button" data-close-cart aria-label="Закрыть корзину"><svg class="icon"><use href="#i-close"/></svg></button></header><div class="cart-content" id="cartContent"></div><div class="checkout-area hidden" id="checkoutArea"><form class="checkout-form" id="checkoutForm"><fieldset class="receive-mode"><legend>Способ получения</legend><label class="receive-choice"><input type="radio" name="receiveMode" value="delivery" checked><span><svg class="icon"><use href="#i-truck"/></svg>Доставка</span></label><label class="receive-choice"><input type="radio" name="receiveMode" value="pickup"><span><svg class="icon"><use href="#i-store"/></svg>Самовывоз</span></label></fieldset><div class="field hidden" id="branchField"><label for="branchSelect">Филиал</label><select id="branchSelect" name="branch"></select></div><div class="field-grid"><div class="field"><label for="customerName">Имя</label><input id="customerName" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></div><div class="field"><label for="customerPhone">Телефон</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></div></div><div class="field" id="addressField"><label for="customerAddress">Адрес доставки</label><input id="customerAddress" name="address" placeholder="Улица, дом, квартира" required></div><div class="field"><label for="orderComment">Комментарий</label><textarea id="orderComment" name="comment" placeholder="Подъезд, домофон или пожелания"></textarea></div><button class="button button-primary submit-order" type="submit">Продолжить в Telegram <svg class="icon"><use href="#i-arrow"/></svg></button><p class="form-note">Сообщение нужно отправить вручную. Наличие блюд, стоимость доставки и время подтвердит менеджер.</p></form></div></aside></div>
 </body>
 </html>
