@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171b19">
+  <meta name="description" content="FreshBox — доставка роллов, пиццы, wok и других блюд в Якутске. Бесплатная доставка от 1 500 ₽, скидка 5% при самовывозе с улицы Труда, 1.">
+  <title>FreshBox — доставка вкуса по Якутску</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=freshbox-2">
+  <script src="app.js?v=freshbox-2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К меню</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.2.9-4.5 4.4 1.1 6.2-5.5-2.9-5.5 2.9 1.1-6.2-4.5-4.4 6.2-.9L12 3Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h3l2 5-2.3 1.6a15 15 0 0 0 4.7 4.7L16 12l5 2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 5c0-1.1.9-2 2-2Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.7"/><circle cx="17.5" cy="18" r="1.7"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M9 20v-5h6v5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-sushi" viewBox="0 0 24 24"><path d="M3 14c0-3 4-6 9-6s9 3 9 6v3c0 2-4 4-9 4s-9-2-9-4v-3Z"/><path d="M3 14c0 2 4 4 9 4s9-2 9-4M8 9l1.5 3m5-3L13 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <div class="topline"><div class="wrap topline-inner"><span><svg class="icon"><use href="#i-clock"/></svg> Доставка и самовывоз</span><a href="https://2gis.ru/yakutsk/firm/70000001066762455" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg> Якутск · улица Труда, 1</a></div></div>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="FreshBox — на главную"><span class="brand-mark" aria-hidden="true">FB</span><span class="brand-copy"><strong>FreshBox</strong><small>Food delivery · Yakutsk</small></span></a>
+      <nav class="main-nav" aria-label="Основная навигация"><a href="#menu">Меню</a><a href="#how">Как заказать</a><a href="#about">О FreshBox</a><a href="#faq">Вопросы</a></nav>
+      <div class="header-tools"><a class="header-address" href="https://2gis.ru/yakutsk/firm/70000001066762455" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg> Труда, 1</a><button class="header-cart" type="button" data-open-cart><svg class="icon"><use href="#i-bag"/></svg> Корзина <b data-cart-count>0</b></button><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav"><svg class="icon"><use href="#i-menu"/></svg></button></div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация"><a href="#menu">Меню</a><a href="#how">Как заказать</a><a href="#about">О FreshBox</a><a href="#faq">Вопросы</a><a href="tel:+79679290408">Позвонить: +7 967 929-04-08</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <span class="eyebrow">Доставка еды · Якутск</span>
+          <h1 id="heroTitle">Свежо.<span>Вкусно.</span></h1>
+          <p class="hero-lead">Роллы, пицца, wok и любимые горячие блюда — собери свой FreshBox, а мы доставим его к твоему столу.</p>
+          <div class="hero-actions"><a class="button button-wasabi" href="#menu">Открыть меню <svg class="icon"><use href="#i-arrow"/></svg></a><button class="button button-outline" type="button" data-open-cart><svg class="icon"><use href="#i-bag"/></svg> Собрать заказ</button></div>
+          <div class="hero-proof"><strong>4,5</strong><span class="stars">★★★★◐</span><span>360+ оценок в 2ГИС</span><i></i><span>средний чек 1 100–1 200 ₽</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo"><img src="assets/hero-sushi.jpg" alt="Авторская иллюстрация ассортимента суши — не фотография блюда" fetchpriority="high"><div class="photo-caption"><strong>Вкусная пауза<br>в твоём ритме</strong><small>FRESHBOX · YAKUTSK</small></div></div>
+          <div class="hero-orbit"><div><b>4,5</b><span>РЕЙТИНГ<br>2ГИС</span></div></div>
+          <span class="hero-location">ул. Труда, 1 · Якутск</span>
+        </div>
+      </div>
+    </section>
+    <section class="promise-strip" aria-label="Условия заказа"><div class="wrap promise-grid">
+      <article class="promise-item"><span class="promise-icon"><svg class="icon"><use href="#i-truck"/></svg></span><span class="promise-copy"><strong>Доставка за 0 ₽ от 1 500 ₽</strong><small>По центру города · порог проверяется в корзине</small></span></article>
+      <article class="promise-item"><span class="promise-icon"><svg class="icon"><use href="#i-store"/></svg></span><span class="promise-copy"><strong>−5% при самовывозе</strong><small>Автоматически пересчитаем чек</small></span></article>
+      <article class="promise-item"><span class="promise-icon"><svg class="icon"><use href="#i-star"/></svg></span><span class="promise-copy"><strong>4,5 · 360+ оценок</strong><small>Карточка FreshBox в 2ГИС</small></span></article>
+    </div></section>
+
+    <section class="menu-section section" id="menu" aria-labelledby="menuTitle">
+      <div class="wrap">
+        <div class="section-heading"><div><span class="section-kicker">Собрано с любовью</span><h2 id="menuTitle">Выбирай<br>свой вкус.</h2></div><p>Сеты для компании, роллы, пицца и горячее. Добавляй позиции — корзина сразу покажет скидку, сумму и прогресс бесплатной доставки.</p></div>
+        <div class="menu-controls"><div class="category-tabs" role="group" aria-label="Категории меню" id="categoryTabs"></div><label class="menu-search"><svg class="icon"><use href="#i-search"/></svg><input id="menuSearch" type="search" placeholder="Найти блюдо" aria-label="Поиск по меню"></label></div>
+        <p class="menu-count" id="menuCount" aria-live="polite"></p>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="feature-band" aria-labelledby="featureTitle"><div class="wrap feature-layout">
+      <div class="feature-copy"><span class="section-kicker">На компанию и на праздник</span><h2 id="featureTitle">80 кусочков<br>радости.</h2><p>Сет «Радость» — большой повод собраться за одним столом. 80 кусочков · 3 100 ₽.</p><a class="button button-outline" style="border-color:rgba(23,27,25,.42);color:var(--night)" href="#menu" data-feature-set="joy">Добавить сет в заказ <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <div class="feature-photo"><img src="assets/hero-sushi.jpg" alt="Авторская иллюстрация суши для оформления меню, не фото сета" loading="lazy"><span>FRESHBOX · 80 КУСОЧКОВ РАДОСТИ</span></div>
+    </div></section>
+
+    <section class="how-section section" id="how" aria-labelledby="howTitle"><div class="wrap how-layout">
+      <div class="how-intro"><span class="section-kicker">Без лишних шагов</span><h2 id="howTitle">Как получить<br>свой заказ</h2><p>Выбирай доставку к двери или забирай сам на улице Труда — скидка пересчитается автоматически.</p></div>
+      <div class="how-steps">
+        <article class="how-step"><b>01</b><div><h3>Выбери блюда</h3><p>Добавь в корзину сеты, роллы и горячее. Сумма обновится сразу.</p></div><svg class="icon"><use href="#i-sushi"/></svg></article>
+        <article class="how-step"><b>02</b><div><h3>Укажи способ получения</h3><p>Для доставки введи адрес. Для самовывоза точка уже указана: ул. Труда, 1.</p></div><svg class="icon"><use href="#i-pin"/></svg></article>
+        <article class="how-step"><b>03</b><div><h3>Отправь заказ оператору</h3><p>Откроется готовое сообщение в WhatsApp или Telegram — проверь и нажми «Отправить».</p></div><svg class="icon"><use href="#i-check"/></svg></article>
+      </div>
+    </div></section>
+
+    <section class="info-section" id="about"><div class="wrap info-grid">
+      <div class="info-copy"><span class="eyebrow">FreshBox · Якутск</span><h2>Точка, где<br>встречаются вкусы.</h2><p>Доставка еды с разнообразным меню: суши и роллы, пицца, шаурма, бургеры, wok, салаты и горячие блюда. Заказ можно привезти или забрать самостоятельно.</p><a class="button button-wasabi" href="https://2gis.ru/yakutsk/firm/70000001066762455" target="_blank" rel="noopener">Открыть карточку 2ГИС <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <div class="info-facts"><div class="info-fact"><strong>4,5 / 5</strong><small>Рейтинг FreshBox по оценкам гостей в 2ГИС</small></div><div class="info-fact"><strong>1 100–1 200 ₽</strong><small>Средний чек, ориентир</small></div><div class="info-fact"><strong>1 адрес</strong><small>Якутск, ул. Труда, 1</small></div><div class="info-fact"><strong>WhatsApp</strong><small>Подтверждённый канал заказа в карточке компании</small></div></div>
+    </div></section>
+
+    <section class="faq-section section" id="faq" aria-labelledby="faqTitle"><div class="wrap faq-layout">
+      <div class="faq-intro"><span class="section-kicker">Коротко о главном</span><h2 id="faqTitle">Вопросы<br>и ответы.</h2></div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Когда доставка бесплатная?<span><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>По центру города доставка бесплатна при заказе от 1 500 ₽. Прогресс до порога отображается прямо в корзине.</p></details>
+        <details class="faq-item"><summary>Как работает скидка на самовывоз?<span><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Выбери «Самовывоз» в корзине — скидка 5% автоматически появится отдельной строкой в чеке и в тексте заказа.</p></details>
+        <details class="faq-item"><summary>Где забрать заказ?<span><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Единственная точка FreshBox: Якутск, улица Труда, 1. Карточка и маршрут доступны в 2ГИС.</p></details>
+        <details class="faq-item"><summary>Заказ отправится автоматически?<span><svg class="icon"><use href="#i-plus"/></svg></span></summary><p>Нет. Сайт откроет подготовленный заказ в выбранном мессенджере. Проверь сообщение и нажми «Отправить».</p></details>
+      </div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-main">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">FB</span><span class="brand-copy"><strong>FreshBox</strong><small>Food delivery · Yakutsk</small></span></a>
+    <div class="footer-contact"><span>Заказ и вопросы</span><a href="tel:+79679290408">+7 967 929-04-08</a><a href="https://wa.me/79679290408" target="_blank" rel="noopener">WhatsApp · написать</a></div>
+    <nav class="footer-nav" aria-label="Ссылки в подвале"><a href="#menu">Меню</a><a href="#how">Как заказать</a><a href="https://2gis.ru/yakutsk/firm/70000001066762455" target="_blank" rel="noopener">FreshBox в 2ГИС</a></nav>
+  </div><div class="wrap footer-bottom"><span>FreshBox · служба доставки еды · Якутск</span><span>ул. Труда, 1 · адрес FreshBox в Якутске</span><span>Изображения — авторские иллюстрации, не фото блюд</span></div></footer>
+  <nav class="mobile-orderbar" aria-label="Быстрый заказ"><a href="#menu">Меню <svg class="icon"><use href="#i-arrow"/></svg></a><button type="button" data-open-cart><svg class="icon"><use href="#i-bag"/></svg> Корзина <b data-cart-count>0</b><strong data-cart-total>0 ₽</strong></button></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="drawer-layer" id="cartLayer" aria-hidden="true"><aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <header class="drawer-head"><div><small>Твой FreshBox · Якутск</small><h2 id="cartTitle">Корзина</h2></div><button class="close-button" type="button" data-close-cart aria-label="Закрыть корзину"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <div class="cart-content" id="cartContent"></div>
+    <div class="delivery-progress" id="deliveryProgress"><div class="progress-top"><span>Бесплатная доставка</span><strong id="progressText">от 1 500 ₽</strong></div><div class="progress-track" role="progressbar" aria-label="Прогресс до бесплатной доставки" aria-valuemin="0" aria-valuemax="1500" aria-valuenow="0"><div class="progress-bar"></div></div><div class="progress-foot" id="progressFoot">По центру города · от 1 500 ₽</div></div>
+    <div class="checkout" id="checkout">
+      <form id="checkoutForm" novalidate>
+        <fieldset class="receive-mode"><legend>Как получить заказ</legend><label class="receive-choice"><input type="radio" name="receiveMode" value="delivery" checked><span><svg class="icon"><use href="#i-truck"/></svg> Доставка</span></label><label class="receive-choice"><input type="radio" name="receiveMode" value="pickup"><span><svg class="icon"><use href="#i-store"/></svg> Самовывоз · −5%</span></label></fieldset>
+        <div class="field" id="addressField"><label for="customerAddress">Адрес доставки</label><input id="customerAddress" name="address" autocomplete="street-address" placeholder="Улица, дом, квартира" required></div>
+        <div class="field pickup-address hidden" id="pickupAddress"><label>Самовывоз из FreshBox</label><div>Якутск, ул. Труда, 1</div></div>
+        <div class="field-grid"><div class="field"><label for="customerName">Имя</label><input id="customerName" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></div><div class="field"><label for="customerPhone">Телефон</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></div></div>
+        <div class="field"><label for="orderComment">Комментарий к заказу</label><textarea id="orderComment" name="comment" rows="2" placeholder="Подъезд, домофон или пожелания"></textarea></div>
+        <div class="checkout-actions"><button class="send-button" type="button" data-send="whatsapp"><svg class="icon"><use href="#i-phone"/></svg> WhatsApp</button><button class="send-button telegram" type="button" data-send="telegram"><svg class="icon"><use href="#i-arrow"/></svg> Telegram</button></div>
+        <button class="copy-button" type="button" id="copyOrder">Скопировать текст заказа</button>
+        <p class="checkout-caption">Откроется готовое сообщение — проверь детали и нажми «Отправить» в мессенджере.</p>
+      </form>
+    </div>
+  </aside></div>
+
+</body>
+</html>
