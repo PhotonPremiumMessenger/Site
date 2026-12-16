@@ -250,10 +250,10 @@ svg {
 /* 03. Announcement bar, header and navigation                                */
 /* -------------------------------------------------------------------------- */
 .announcement-bar {
-  min-height: 34px;
+  min-height: 38px;
   background: var(--ink);
   color: #f8f3e8;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 850;
 }
 
@@ -328,7 +328,7 @@ svg {
   display: block;
   margin-top: 5px;
   color: #756e65;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 950;
   letter-spacing: .13em;
   text-transform: uppercase;
@@ -338,7 +338,7 @@ svg {
   display: flex;
   align-items: center;
   gap: clamp(18px, 3vw, 43px);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 900;
 }
 
@@ -379,7 +379,7 @@ svg {
   align-items: center;
   gap: 7px;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 950;
 }
 
@@ -390,9 +390,9 @@ svg {
 }
 
 .header-cart {
-  min-height: 41px;
-  padding-inline: 15px;
-  font-size: 11px;
+  min-height: 44px;
+  padding-inline: 16px;
+  font-size: 13px;
 }
 
 .header-cart .icon {
@@ -1802,10 +1802,10 @@ svg {
 
 .footer-brand-block > p {
   max-width: 470px;
-  margin: 11px 0 0;
-  color: #bdb5aa;
-  font-size: 9px;
-  line-height: 1.6;
+  margin: 13px 0 0;
+  color: #d0c9bf;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 .footer-contact,
@@ -1813,14 +1813,14 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 9px;
-  font-size: 10px;
+  gap: 12px;
+  font-size: 14px;
   font-weight: 850;
 }
 
 .footer-contact > span {
   color: var(--gold);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 1000;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -1832,8 +1832,8 @@ svg {
 }
 
 .footer-contact .icon {
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
   display: inline-block;
   vertical-align: middle;
 }
@@ -1849,13 +1849,13 @@ svg {
 }
 
 .footer-bottom {
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, .13);
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, .2);
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  color: #9c958b;
-  font-size: 8px;
+  color: #c0b9af;
+  font-size: 12px;
   font-weight: 750;
 }
 
