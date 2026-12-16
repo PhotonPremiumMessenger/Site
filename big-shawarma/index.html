@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151413">
+  <meta name="description" content="Биг Шаурма — шаурма и шашлык в Благовещенске. Киоск и самовывоз открыты круглосуточно. Доставка ежедневно с 09:00 до 21:30.">
+  <title>Биг Шаурма — на углях и круглосуточно</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=big-shawarma-1">
+  <script src="app.js?v=big-shawarma-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h3l2 5-2.3 1.6a15 15 0 0 0 4.7 4.7L16 12l5 2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 5c0-1.1.9-2 2-2Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 22a8 8 0 0 0 8-8c0-3.5-2.4-6.4-5-9-.2 2.6-1.4 4.2-2.6 5.2C12 6.3 9.8 3.6 7 2c.4 4.4-3 7.6-3 12a8 8 0 0 0 8 8Z"/><path d="M12 22a4 4 0 0 0 4-4c0-1.7-1.1-3.1-2.7-4.8-.1 1.4-.8 2.2-1.4 2.7-.2-1.8-1.6-3.1-3-3.8.3 2.1-1 3.6-1 5.9a4 4 0 0 0 4.1 4Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.2.9-4.5 4.4 1.1 6.2-5.5-2.9-5.5 2.9 1.1-6.2-4.5-4.4 6.2-.9L12 3Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+
+  <div class="topline"><div class="wrap topline-inner"><span><svg class="icon"><use href="#i-clock"/></svg>Киоск открыт круглосуточно</span><span class="topline-delivery"><svg class="icon"><use href="#i-fire"/></svg>Доставка · 09:00–21:30</span></div></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Биг Шаурма — на главную"><span class="wordmark-big">БИГ</span><span class="wordmark-small">ШАУРМА <i>·</i> БЛАГОВЕЩЕНСК</span></a>
+      <nav class="desktop-nav" aria-label="Главная навигация"><a href="#menu">Меню</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
+      <div class="header-actions"><a class="header-phone" href="tel:+79146189083"><svg class="icon"><use href="#i-phone"/></svg><span>+7 914 618-90-83</span></a><button class="button button-order header-order" type="button" data-open-cart><svg class="icon"><use href="#i-bag"/></svg><span>Заказать</span><b class="cart-count" data-cart-count>0</b></button><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button></div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация"><a href="#menu">Меню</a><a href="#about">О нас</a><a href="#contacts">Контакты</a><a href="tel:+79146189083">Позвонить · +7 914 618-90-83</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero-glow hero-glow-one" aria-hidden="true"></div><div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><i class="live-dot"></i> Киоск шаурмы и шашлыка</span>
+          <h1 id="heroTitle">Большой вкус.<br><em>Живой огонь.</em></h1>
+          <p class="hero-lead">Шаурма, шашлык и горячее прямо с мангала. Заезжай в любое время или закажи доставку.</p>
+          <div class="hero-actions"><a class="button button-fire" href="#menu">Открыть меню <svg class="icon"><use href="#i-arrow"/></svg></a><button class="button button-outline" type="button" data-open-cart><svg class="icon"><use href="#i-bag"/></svg> Корзина <span data-cart-count>0</span></button></div>
+          <div class="hero-rating"><span class="rating-star"><svg class="icon"><use href="#i-star"/></svg></span><strong>4,9</strong><span>·</span><a href="https://2gis.ru/blagoveshchensk/firm/70000001046794263/127.545005%2C50.305195" target="_blank" rel="noopener">1 458 оценок <span class="rating-reviews">· 992 отзыва в 2ГИС</span></a></div>
+        </div>
+        <div class="hero-art reveal"><div class="hero-art-frame"><img src="../images/big-shawarma-hero.jpg" alt="Иллюстрация шаурмы на фоне раскалённых углей" fetchpriority="high"></div><div class="hero-art-stamp"><svg class="icon"><use href="#i-fire"/></svg><span>Сочно<br>с огня</span></div><div class="hero-art-caption">ГОРЯЧЕЕ · СЫТНОЕ · СВОЁ</div></div>
+      </div>
+      <div class="hero-bottom-line" aria-hidden="true"></div>
+    </section>
+
+    <section class="quick-info" aria-label="Коротко о нас"><div class="wrap quick-info-grid">
+      <article class="quick-info-card"><span class="quick-info-icon"><svg class="icon"><use href="#i-clock"/></svg></span><div><strong>24 / 7</strong><small>киоск и самовывоз</small></div></article>
+      <article class="quick-info-card"><span class="quick-info-icon"><svg class="icon"><use href="#i-fire"/></svg></span><div><strong>09:00–21:30</strong><small>приём заказов на доставку</small></div></article>
+      <article class="quick-info-card"><span class="quick-info-icon"><svg class="icon"><use href="#i-bag"/></svg></span><div><strong>800 ₽</strong><small>средний чек</small></div></article>
+      <a class="quick-info-card quick-address" href="https://2gis.ru/blagoveshchensk/firm/70000001046794263/127.545005%2C50.305195" target="_blank" rel="noopener"><span class="quick-info-icon"><svg class="icon"><use href="#i-pin"/></svg></span><div><strong>50 лет Октября, 226в</strong><small>Благовещенск · проложить маршрут</small></div><svg class="icon address-arrow"><use href="#i-arrow"/></svg></a>
+    </div></section>
+
+    <section class="menu-section section" id="menu" aria-labelledby="menuTitle"><div class="wrap">
+      <div class="section-heading reveal"><div><span class="section-kicker">На любой аппетит</span><h2 id="menuTitle">Выбирай своё</h2></div><p>Собери заказ из меню и отправь его оператору в WhatsApp.</p></div>
+      <div class="menu-toolbar"><div class="category-tabs" role="group" aria-label="Категории меню"><button class="category-tab is-active" type="button" data-category="all" aria-pressed="true">Всё меню</button><button class="category-tab" type="button" data-category="shawarma" aria-pressed="false">Шаурма</button><button class="category-tab" type="button" data-category="grill" aria-pressed="false">Шашлык и гриль</button><button class="category-tab" type="button" data-category="bakery" aria-pressed="false">Выпечка</button><button class="category-tab" type="button" data-category="drink" aria-pressed="false">Напитки</button></div><label class="menu-search"><svg class="icon"><use href="#i-search"/></svg><input id="menuSearch" type="search" placeholder="Найти в меню" aria-label="Поиск по меню"></label></div>
+      <p class="menu-results" id="menuResults" aria-live="polite"></p><div class="product-grid" id="productGrid"></div>
+    </div></section>
+
+    <section class="grill-banner" aria-labelledby="grillTitle"><div class="wrap grill-banner-inner"><div class="grill-banner-copy reveal"><span class="section-kicker">Готовим каждый день</span><h2 id="grillTitle">От мангала<br>до твоего стола.</h2><p>Выбирай любимое и укажи, как удобнее получить: забрать самому круглосуточно или оформить доставку.</p><button class="button button-fire" type="button" data-open-cart>Собрать заказ <svg class="icon"><use href="#i-arrow"/></svg></button></div><div class="grill-banner-art" aria-hidden="true"><div class="ember ember-a"></div><div class="ember ember-b"></div><div class="grill-banner-image"><img src="../images/anis-plate.jpg" alt="" loading="lazy"></div><span>НА ОГНЕ</span></div></div></section>
+
+    <section class="service-section section" id="about" aria-labelledby="serviceTitle"><div class="wrap"><div class="section-heading reveal"><div><span class="section-kicker">Просто и удобно</span><h2 id="serviceTitle">Как получить заказ</h2></div><p>Одна точка в Благовещенске — выбери доставку или самовывоз.</p></div><div class="service-grid">
+      <article class="service-card reveal"><span class="service-number">01</span><svg class="icon service-icon"><use href="#i-bag"/></svg><h3>Выбери блюда</h3><p>Добавь шаурму, шашлык, выпечку и напитки в корзину.</p></article>
+      <article class="service-card reveal"><span class="service-number">02</span><svg class="icon service-icon"><use href="#i-pin"/></svg><h3>Укажи получение</h3><p>Доставка работает ежедневно с 09:00 до 21:30. Самовывоз — круглосуточно с ул. 50 лет Октября, 226в.</p></article>
+      <article class="service-card reveal"><span class="service-number">03</span><svg class="icon service-icon"><use href="#i-check"/></svg><h3>Отправь в WhatsApp</h3><p>Сайт подготовит состав заказа и откроет чат с оператором для подтверждения.</p></article>
+    </div></div></section>
+
+    <section class="contact-section section" id="contacts" aria-labelledby="contactTitle"><div class="wrap contact-panel reveal"><div class="contact-copy"><span class="section-kicker">Благовещенск</span><h2 id="contactTitle">Заезжай.<br>Мы на месте.</h2><p>Киоск и самовывоз открыты круглосуточно. Приём заказов на доставку — с 09:00 до 21:30.</p><div class="contact-actions"><a class="button button-fire" href="https://2gis.ru/blagoveshchensk/firm/70000001046794263/127.545005%2C50.305195" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg> Маршрут в 2ГИС</a><a class="button button-outline" href="tel:+79146189083"><svg class="icon"><use href="#i-phone"/></svg> Позвонить</a></div></div><div class="contact-details"><div class="contact-detail"><svg class="icon"><use href="#i-pin"/></svg><div><small>Адрес</small><strong>ул. 50 лет Октября, 226в</strong><span>Благовещенск</span></div></div><div class="contact-detail"><svg class="icon"><use href="#i-clock"/></svg><div><small>Киоск и самовывоз</small><strong>Круглосуточно · 24/7</strong><span>Доставка · ежедневно 09:00–21:30</span></div></div><div class="contact-detail"><svg class="icon"><use href="#i-phone"/></svg><div><small>Телефон и WhatsApp</small><a href="tel:+79146189083">+7 914 618-90-83</a><a class="contact-whatsapp" href="https://wa.me/79146189083?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7." target="_blank" rel="noopener">Написать в WhatsApp</a></div></div><div class="contact-detail"><svg class="icon"><use href="#i-star"/></svg><div><small>Рейтинг в 2ГИС</small><strong>4,9 · 1 458 оценок</strong><span>992 отзыва</span></div></div></div></div></section>
+
+    <section class="payment-strip"><div class="wrap payment-inner"><div><span class="section-kicker">Оплата</span><strong>Наличными или переводом</strong></div><p>Способ оплаты согласуйте с оператором при подтверждении заказа.</p><span class="payment-average">Средний чек <b>800 ₽</b></span></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-main"><a class="wordmark footer-wordmark" href="#top"><span class="wordmark-big">БИГ</span><span class="wordmark-small">ШАУРМА <i>·</i> БЛАГОВЕЩЕНСК</span></a><div class="footer-note"><strong>Биг Шаурма</strong><span>Киоск шаурмы и шашлыка · 24/7</span></div><div class="footer-links"><a href="#menu">Меню</a><a href="https://wa.me/79146189083?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7." target="_blank" rel="noopener">WhatsApp <svg class="icon"><use href="#i-arrow"/></svg></a><a href="tel:+79146189083">+7 914 618-90-83</a></div></div><div class="wrap footer-bottom"><span>Благовещенск · ул. 50 лет Октября, 226в</span><span>Киоск и самовывоз — круглосуточно</span></div></footer>
+
+  <nav class="mobile-cart-bar" aria-label="Корзина"><a href="#menu">В меню <svg class="icon"><use href="#i-arrow"/></svg></a><button type="button" data-open-cart><svg class="icon"><use href="#i-bag"/></svg> Корзина <b data-cart-count>0</b><strong data-cart-total>0 ₽</strong></button></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-layer" id="cartModal" aria-hidden="true"><aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><header class="cart-header"><div><span class="section-kicker">Собери заказ</span><h2 id="cartTitle">Твоя корзина</h2></div><button class="close-button" type="button" data-close-cart aria-label="Закрыть корзину"><svg class="icon"><use href="#i-close"/></svg></button></header><div class="cart-content" id="cartContent"></div><div class="checkout-area hidden" id="checkoutArea"><form id="checkoutForm" class="checkout-form"><fieldset class="receive-options"><legend>Как получить заказ?</legend><label class="receive-option"><input type="radio" name="receiveMode" value="delivery" checked><span>Доставка</span></label><label class="receive-option"><input type="radio" name="receiveMode" value="pickup"><span>Самовывоз · 24/7</span></label></fieldset><div class="field" id="deliveryAddressField"><label for="customerAddress">Адрес доставки</label><input id="customerAddress" name="address" autocomplete="street-address" placeholder="Улица, дом, квартира" required></div><div class="field hidden" id="pickupAddressField"><label>Адрес самовывоза</label><div class="fixed-address"><svg class="icon"><use href="#i-pin"/></svg>ул. 50 лет Октября, 226в</div></div><div class="field-grid"><div class="field"><label for="customerName">Имя</label><input id="customerName" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></div><div class="field"><label for="customerPhone">Телефон для связи</label><input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></div></div><div class="field"><label for="paymentMethod">Оплата</label><select id="paymentMethod" name="payment"><option value="Наличными">Наличными</option><option value="Переводом (уточнить у оператора)">Переводом — уточнить у оператора</option><option value="Уточнить у оператора">Уточнить у оператора</option></select></div><div class="field"><label for="orderComment">Комментарий к заказу</label><textarea id="orderComment" name="comment" rows="2" placeholder="Пожелания или ориентир"></textarea></div><button class="button button-fire submit-order" type="submit">Отправить в WhatsApp <svg class="icon"><use href="#i-arrow"/></svg></button><p class="checkout-caption">Откроется WhatsApp с подготовленным заказом — проверь и отправь сообщение оператору.</p></form></div></aside></div>
+</body>
+</html>
