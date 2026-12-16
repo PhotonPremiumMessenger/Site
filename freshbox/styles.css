@@ -76,6 +76,8 @@
     .button-wasabi:hover { background: #d9fa78; }
     .button-outline { border-color: rgba(255,255,255,.35); background: transparent; color: var(--white); }
     .button-outline:hover { border-color: var(--wasabi); color: var(--wasabi); }
+    .button-feature { border-color: rgba(23,27,25,.42); color: var(--night); }
+    .button-feature:hover { border-color: var(--night); background: var(--night); color: var(--wasabi); }
     .hero-proof { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: #bac3ba; font-size: 9px; font-weight: 750; }
     .hero-proof strong { color: var(--wasabi); font: 800 22px/1 'Manrope',sans-serif; letter-spacing: -.06em; }
     .hero-proof .stars { color: var(--salmon); letter-spacing: .1em; }
