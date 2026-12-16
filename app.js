@@ -9,8 +9,8 @@ const MENU_ITEMS = [
     price: 600,
     category: 'shawarma',
     badge: 'Хит меню',
-    image: 'images/anis-hero.jpg',
-    alt: 'Иллюстрация мега-шаурмы с курицей и свежими овощами',
+    image: 'images/anis-village.jpg',
+    alt: 'Шаурма с курицей и хрустящим картофелем фри',
     description: '650 г · курица, помидоры, огурцы, капуста, чесночный и красный соус.',
     featured: true
   },

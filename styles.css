@@ -1174,22 +1174,6 @@ svg {
   font-size: 16px;
 }
 
-.menu-disclaimer {
-  margin-top: 18px;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  color: #817a71;
-  font-size: 9px;
-  line-height: 1.5;
-}
-
-.menu-disclaimer .icon {
-  width: 14px;
-  height: 14px;
-  color: var(--green);
-}
-
 /* -------------------------------------------------------------------------- */
 /* 08. Featured dish panel                                                    */
 /* -------------------------------------------------------------------------- */
@@ -1800,14 +1784,6 @@ svg {
   color: #c4bdb3;
 }
 
-.footer-brand-block > p {
-  max-width: 470px;
-  margin: 13px 0 0;
-  color: #d0c9bf;
-  font-size: 14px;
-  line-height: 1.65;
-}
-
 .footer-contact,
 .footer-links {
   display: flex;
@@ -1857,6 +1833,29 @@ svg {
   color: #c0b9af;
   font-size: 12px;
   font-weight: 750;
+}
+
+.footer-disclaimer {
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px 0 0;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 208, 76, .22);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: rgba(255, 255, 255, .045);
+  color: #c7c0b6;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.footer-disclaimer .icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--gold);
 }
 
 /* -------------------------------------------------------------------------- */
