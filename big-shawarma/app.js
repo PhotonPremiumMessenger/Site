@@ -368,6 +368,8 @@ function bindDocumentActions() {
     if (!target) return;
     const add = target.closest('[data-add-item]');
     if (add) {
+      event.preventDefault();
+      event.stopPropagation();
       const id = add.dataset.addItem;
       setQuantity(id, 1, add);
       if (add.closest('#productModal')) closeModal($('#productModal'));
@@ -405,7 +407,7 @@ function bindDocumentActions() {
       return;
     }
     if (target.classList.contains('modal-layer')) closeModal(target);
-  });
+  }, true);
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
