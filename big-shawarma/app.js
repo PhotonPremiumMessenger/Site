@@ -1,1471 +1,660 @@
-/* -------------------------------------------------------------------------- */
-/* Big Shawarma storefront: menu, cart, checkout and motion systems           */
-/* -------------------------------------------------------------------------- */
+/* Big Shawarma — static storefront interactions. */
+'use strict';
 
 const MENU_ITEMS = [
-  {
-    id: "veg",
-    name: "Шаурма Овощная",
-    price: 250,
-    category: "shawarma",
-    visual: "vegetable",
-  },
-  {
-    id: "classic",
-    name: "Шаурма Классическая",
-    price: 400,
-    category: "shawarma",
-    visual: "classic",
-  },
-  {
-    id: "cheese",
-    name: "Шаурма Сырная",
-    price: 400,
-    category: "shawarma",
-    visual: "cheese",
-  },
-  {
-    id: "armenian",
-    name: "Шаурма Армянская",
-    price: 400,
-    category: "shawarma",
-    visual: "armenian",
-  },
-  {
-    id: "pork-400",
-    name: "Шаурма Свинина (400 гр.)",
-    price: 400,
-    category: "shawarma",
-    visual: "pork",
-  },
-  {
-    id: "mega",
-    name: "Шаурма МЕГА",
-    price: 800,
-    category: "shawarma",
-    visual: "mega",
-    badge: "Хит · большая порция",
-  },
-  {
-    id: "pork-800",
-    name: "Шаурма Свинина (800 гр.)",
-    price: 800,
-    category: "shawarma",
-    visual: "pork-large",
-  },
-  {
-    id: "tandoor-chicken",
-    name: "Курица в тандыре",
-    price: 1200,
-    category: "grill",
-    visual: "tandoor",
-  },
-  {
-    id: "fish-shashlik",
-    name: "Шашлык из рыбы",
-    price: 800,
-    category: "grill",
-    visual: "fish",
-  },
-  {
-    id: "mushroom-shashlik",
-    name: "Шашлык из шампиньонов",
-    price: 500,
-    category: "grill",
-    visual: "mushroom",
-  },
-  {
-    id: "baked-potato",
-    name: "Печёная картошка на мангале",
-    price: 350,
-    category: "grill",
-    visual: "potato",
-  },
-  {
-    id: "khachapuri",
-    name: "Хачапури",
-    price: 200,
-    category: "bakery",
-    visual: "khachapuri",
-  },
-  {
-    id: "samsa",
-    name: "Самса",
-    price: 150,
-    category: "bakery",
-    visual: "samsa",
-  },
-  {
-    id: "coffee-large",
-    name: "Кофе (большой)",
-    price: 100,
-    category: "drink",
-    visual: "coffee-large",
-  },
-  {
-    id: "coffee-standard",
-    name: "Кофе (стандарт)",
-    price: 70,
-    category: "drink",
-    visual: "coffee-standard",
-  },
-  {
-    id: "tea",
-    name: "Чай с собой",
-    price: 50,
-    category: "drink",
-    visual: "tea",
-  },
+  { id: 'veg', name: 'Шаурма Овощная', price: 250, category: 'shawarma', visual: 'vegetable', badge: 'Без мяса' },
+  { id: 'classic', name: 'Шаурма Классическая', price: 400, category: 'shawarma', visual: 'classic' },
+  { id: 'cheese', name: 'Шаурма Сырная', price: 400, category: 'shawarma', visual: 'cheese' },
+  { id: 'armenian', name: 'Шаурма Армянская', price: 400, category: 'shawarma', visual: 'armenian' },
+  { id: 'pork-400', name: 'Шаурма Свинина (400 гр.)', price: 400, category: 'shawarma', visual: 'pork' },
+  { id: 'mega', name: 'Шаурма МЕГА', price: 800, category: 'shawarma', visual: 'mega', badge: 'Большая порция' },
+  { id: 'pork-800', name: 'Шаурма Свинина (800 гр.)', price: 800, category: 'shawarma', visual: 'pork-large' },
+  { id: 'tandoor-chicken', name: 'Курица в тандыре', price: 1200, category: 'grill', visual: 'tandoor' },
+  { id: 'fish-shashlik', name: 'Шашлык из рыбы', price: 800, category: 'grill', visual: 'fish' },
+  { id: 'mushroom-shashlik', name: 'Шашлык из шампиньонов', price: 500, category: 'grill', visual: 'mushroom' },
+  { id: 'baked-potato', name: 'Печёная картошка на мангале', price: 350, category: 'grill', visual: 'potato' },
+  { id: 'khachapuri', name: 'Хачапури', price: 200, category: 'bakery', visual: 'khachapuri' },
+  { id: 'samsa', name: 'Самса', price: 150, category: 'bakery', visual: 'samsa' },
+  { id: 'coffee-large', name: 'Кофе (большой)', price: 100, category: 'drink', visual: 'coffee-large' },
+  { id: 'coffee-standard', name: 'Кофе (стандарт)', price: 70, category: 'drink', visual: 'coffee-standard' },
+  { id: 'tea', name: 'Чай с собой', price: 50, category: 'drink', visual: 'tea' },
 ];
 
 const CATEGORY_NAMES = {
-  shawarma: "Шаурма",
-  grill: "Шашлык и гриль",
-  bakery: "Выпечка",
-  drink: "Напитки",
+  shawarma: 'Шаурма',
+  grill: 'Шашлык и гриль',
+  bakery: 'Выпечка',
+  drink: 'Напитки',
 };
-
-const CATEGORY_ORDER = ["all", "shawarma", "grill", "bakery", "drink"];
-
-const CATEGORY_PICK_ORDER = ["shawarma", "grill", "bakery", "drink"];
 
 const PRODUCT_IMAGES = {
-  vegetable: "../images/anis-mexican.jpg",
-  classic: "../images/anis-standard.jpg",
-  cheese: "../images/anis-cheese.jpg",
-  armenian: "../images/anis-village.jpg",
-  pork: "../images/anis-hero.jpg",
-  mega: "../images/big-shawarma-hero.jpg",
-  "pork-large": "../images/anis-plate.jpg",
-  tandoor: "../images/anis-plate.jpg",
-  fish: "../images/anis-standard.jpg",
-  mushroom: "../images/anis-fries.jpg",
-  potato: "../images/anis-fries.jpg",
-  khachapuri: "../images/anis-cheese.jpg",
-  samsa: "../images/anis-village.jpg",
-  "coffee-large": "../images/anis-drinks.jpg",
-  "coffee-standard": "../images/anis-drinks.jpg",
-  tea: "../images/anis-drinks.jpg",
+  vegetable: '../images/anis-mexican.jpg',
+  classic: '../images/anis-standard.jpg',
+  cheese: '../images/anis-cheese.jpg',
+  armenian: '../images/anis-village.jpg',
+  pork: '../images/anis-hero.jpg',
+  mega: '../images/big-shawarma-hero.jpg',
+  'pork-large': '../images/anis-plate.jpg',
+  tandoor: '../images/anis-plate.jpg',
+  fish: '../images/anis-standard.jpg',
+  mushroom: '../images/anis-fries.jpg',
+  potato: '../images/anis-fries.jpg',
+  khachapuri: '../images/anis-cheese.jpg',
+  samsa: '../images/anis-village.jpg',
+  'coffee-large': '../images/anis-drinks.jpg',
+  'coffee-standard': '../images/anis-drinks.jpg',
+  tea: '../images/anis-drinks.jpg',
 };
 
-const PICKUP_ADDRESS = "Благовещенск, ул. 50 лет Октября, 226в";
-const WHATSAPP_NUMBER = "79146189083";
-const DELIVERY_START_MINUTES = 9 * 60;
-const DELIVERY_END_MINUTES = 21 * 60 + 30;
-const DELIVERY_TIME_ZONE = "Asia/Vladivostok";
-const CART_STORAGE_KEY = "big-shawarma-cart-v2";
-const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
-const FINE_POINTER = window.matchMedia("(hover: hover) and (pointer: fine)");
+const BUSINESS = Object.freeze({
+  phone: '79146189083',
+  address: 'Благовещенск, ул. 50 лет Октября, 226в',
+  map: 'https://2gis.ru/blagoveshchensk/firm/70000001046794263/127.545005%2C50.305195',
+  deliveryStart: 9 * 60,
+  deliveryEnd: 21 * 60 + 30,
+  zone: 'Asia/Vladivostok',
+  cartKey: 'big-shawarma-cart-editorial-v1',
+});
 
 const state = {
-  cart: loadCart(),
-  category: "all",
-  query: "",
-  sort: "default",
-  mode: "delivery",
-  activeModal: null,
-  returnFocusTo: null,
-  revealObserver: null,
-  countObserver: null,
-  toastTimer: null,
+  cart: readStoredCart(),
+  category: 'all',
+  query: '',
+  sort: 'default',
+  mode: 'delivery',
+  modal: null,
+  previousFocus: null,
+  toastTimer: 0,
   scrollFrame: 0,
-  pointerFrame: 0,
-  lastPointerTarget: null,
-  deliveryTimer: 0,
-  introPlayed: false,
+  revealObserver: null,
+  statusTimer: 0,
 };
 
-/* -------------------------------------------------------------------------- */
-/* Small shared helpers                                                       */
-/* -------------------------------------------------------------------------- */
-function loadCart() {
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function readStoredCart() {
   try {
-    const saved = JSON.parse(window.localStorage.getItem(CART_STORAGE_KEY) || "{}");
-
-    if (!saved || typeof saved !== "object" || Array.isArray(saved)) {
-      return {};
-    }
-
-    return Object.fromEntries(
-      Object.entries(saved)
-        .filter(([id, quantity]) => {
-          return (
-            MENU_ITEMS.some((item) => item.id === id) &&
-            Number.isInteger(quantity) &&
-            quantity > 0
-          );
-        })
-        .map(([id, quantity]) => [id, Math.min(quantity, 99)]),
-    );
-  } catch (error) {
+    const value = JSON.parse(localStorage.getItem(BUSINESS.cartKey) || '{}');
+    if (!value || Array.isArray(value) || typeof value !== 'object') return {};
+    return Object.fromEntries(Object.entries(value).filter(([id, count]) => {
+      return MENU_ITEMS.some((item) => item.id === id) && Number.isInteger(count) && count > 0;
+    }).map(([id, count]) => [id, Math.min(count, 99)]));
+  } catch {
     return {};
   }
 }
 
-function saveCartToStorage() {
+function saveStoredCart() {
   try {
-    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
-  } catch (error) {
-    /* The order still works when browser storage is disabled. */
+    localStorage.setItem(BUSINESS.cartKey, JSON.stringify(state.cart));
+  } catch {
+    // A full-page order still works if storage is blocked.
   }
 }
 
+function escapeHTML(value) {
+  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
 function formatPrice(amount) {
-  return new Intl.NumberFormat("ru-RU").format(amount) + " ₽";
+  return `${new Intl.NumberFormat('ru-RU').format(amount)} ₽`;
 }
 
-function formatCount(amount) {
-  return new Intl.NumberFormat("ru-RU").format(amount);
+function getProduct(id) {
+  return MENU_ITEMS.find((item) => item.id === id) || null;
 }
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
-function findProduct(productId) {
-  return MENU_ITEMS.find((item) => item.id === productId) || null;
-}
-
-function quantityInCart() {
+function getCartQuantity() {
   return Object.values(state.cart).reduce((total, quantity) => total + quantity, 0);
 }
 
-function subtotalInCart() {
-  return Object.entries(state.cart).reduce((total, [productId, quantity]) => {
-    const item = findProduct(productId);
-
+function getCartSubtotal() {
+  return Object.entries(state.cart).reduce((total, [id, quantity]) => {
+    const item = getProduct(id);
     return total + (item ? item.price * quantity : 0);
   }, 0);
 }
 
-function iconMarkup(iconName) {
-  return `
-    <svg class="icon" aria-hidden="true">
-      <use href="#i-${escapeHtml(iconName)}"></use>
-    </svg>`;
+function russianPositionWord(value) {
+  const lastTwo = value % 100;
+  const last = value % 10;
+  if (last === 1 && lastTwo !== 11) return 'позиция';
+  if ([2, 3, 4].includes(last) && ![12, 13, 14].includes(lastTwo)) return 'позиции';
+  return 'позиций';
 }
 
-function pluralizePositions(value) {
-  const lastTwoDigits = value % 100;
-  const lastDigit = value % 10;
-
-  if (lastDigit === 1 && lastTwoDigits !== 11) {
-    return "позиция";
+function visibleProducts() {
+  const normalized = state.query.trim().toLocaleLowerCase('ru');
+  let items = MENU_ITEMS.filter((item) => state.category === 'all' || item.category === state.category);
+  if (normalized) {
+    items = items.filter((item) => `${item.name} ${CATEGORY_NAMES[item.category]}`
+      .toLocaleLowerCase('ru').includes(normalized));
   }
-
-  if ([2, 3, 4].includes(lastDigit) && ![12, 13, 14].includes(lastTwoDigits)) {
-    return "позиции";
-  }
-
-  return "позиций";
+  if (state.sort === 'price-asc') items.sort((a, b) => a.price - b.price);
+  if (state.sort === 'price-desc') items.sort((a, b) => b.price - a.price);
+  if (state.sort === 'name') items.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  return items;
 }
 
-function isHidden(element) {
-  return Boolean(element?.closest(".hidden"));
-}
-
-function getActiveCategoryName() {
-  if (state.category === "all") {
-    return "Всё меню";
-  }
-
-  return CATEGORY_NAMES[state.category] || "Меню";
-}
-
-/* -------------------------------------------------------------------------- */
-/* Menu render and user-driven filtering                                      */
-/* -------------------------------------------------------------------------- */
-function getVisibleProducts() {
-  const normalizedQuery = state.query.trim().toLocaleLowerCase("ru");
-
-  const matchingProducts = MENU_ITEMS.filter((item) => {
-    return state.category === "all" || item.category === state.category;
-  }).filter((item) => {
-    if (!normalizedQuery) {
-      return true;
-    }
-
-    const searchText = [item.name, CATEGORY_NAMES[item.category]]
-      .join(" ")
-      .toLocaleLowerCase("ru");
-
-    return searchText.includes(normalizedQuery);
-  });
-
-  return sortProducts(matchingProducts);
-}
-
-function sortProducts(products) {
-  const sortedProducts = [...products];
-
-  if (state.sort === "price-asc") {
-    sortedProducts.sort((left, right) => left.price - right.price);
-  }
-
-  if (state.sort === "price-desc") {
-    sortedProducts.sort((left, right) => right.price - left.price);
-  }
-
-  if (state.sort === "name") {
-    sortedProducts.sort((left, right) => {
-      return left.name.localeCompare(right.name, "ru");
-    });
-  }
-
-  return sortedProducts;
+function productCard(item, index) {
+  const image = PRODUCT_IMAGES[item.visual];
+  const quantity = state.cart[item.id] || 0;
+  const badge = item.badge ? `<span class="product-badge">${escapeHTML(item.badge)}</span>` : '';
+  return `<article class="product-card reveal" data-product="${escapeHTML(item.id)}" style="--card-index:${index}">
+    <button class="product-photo-button" type="button" data-open-product="${escapeHTML(item.id)}" aria-label="Подробнее: ${escapeHTML(item.name)}">
+      <img src="${escapeHTML(image)}" alt="Иллюстрация блюда: ${escapeHTML(item.name)}" loading="lazy" decoding="async">
+      <span class="product-category-tag">${escapeHTML(CATEGORY_NAMES[item.category])}</span>${badge}
+    </button>
+    <div class="product-body"><button class="product-name" type="button" data-open-product="${escapeHTML(item.id)}"><h3>${escapeHTML(item.name)}</h3></button>
+      <p class="product-description">${escapeHTML(item.category === 'shawarma' ? 'Позиция из меню киоска. Уточни детали у оператора.' : `${CATEGORY_NAMES[item.category]} из меню киоска.`)}</p>
+      <div class="product-card-bottom"><strong class="product-price">${formatPrice(item.price)}</strong>
+        <button class="add-to-cart" type="button" data-add-item="${escapeHTML(item.id)}" aria-label="Добавить ${escapeHTML(item.name)} в корзину"><svg class="icon"><use href="#i-plus"/></svg><span>${quantity ? `В заказе · ${quantity}` : 'Добавить'}</span></button>
+      </div>
+    </div></article>`;
 }
 
 function renderMenu() {
-  const productGrid = document.querySelector("#productGrid");
-  const resultLabel = document.querySelector("#menuResults");
-
-  if (!productGrid || !resultLabel) {
-    return;
-  }
-
-  const products = getVisibleProducts();
-  const hasFilters = state.category !== "all" || Boolean(state.query.trim());
-
-  resultLabel.textContent = products.length
-    ? `${products.length} ${pluralizePositions(products.length)} · ${getActiveCategoryName()}`
-    : "По этому запросу ничего не найдено";
-
-  toggleClearFilters(hasFilters);
-  updateSearchClearButton();
-
-  if (!products.length) {
-    productGrid.innerHTML = renderEmptyMenuState();
-    return;
-  }
-
-  productGrid.innerHTML = products
-    .map((item, index) => renderProductCard(item, index))
-    .join("");
-
-  decorateProductCards();
+  const grid = $('#productGrid');
+  const results = $('#menuResults');
+  if (!grid || !results) return;
+  const items = visibleProducts();
+  results.textContent = items.length ? `Показано ${items.length} ${russianPositionWord(items.length)}` : 'Ничего не найдено — измени запрос или фильтр.';
+  grid.innerHTML = items.length ? items.map(productCard).join('') : `<div class="menu-empty-state"><strong>Пока без результата</strong><span>Попробуй другое название или сбрось фильтры.</span></div>`;
+  updateCategoryCounts();
+  updateFilterReset();
   observeReveals();
 }
 
-function renderEmptyMenuState() {
-  return `
-    <div class="menu-empty">
-      <span class="menu-empty-mark">?</span>
-      <strong>Такого блюда пока не нашли</strong>
-      <span>Измени запрос или сбрось выбранные фильтры.</span>
-      <button type="button" class="button button-fire" data-clear-filters>
-        Показать всё меню
-      </button>
-    </div>`;
-}
-
-function renderProductCard(item, index) {
-  const productQuantity = state.cart[item.id] || 0;
-  const badge = item.badge
-    ? `<span class="product-badge">${escapeHtml(item.badge)}</span>`
-    : "";
-  const statusLabel = productQuantity ? `В заказе · ${productQuantity}` : "В заказ";
-  const imageSource = PRODUCT_IMAGES[item.visual] || "../images/anis-hero.jpg";
-
-  return `
-    <article
-      class="product-card reveal"
-      data-product="${escapeHtml(item.id)}"
-      style="--card-order:${index}"
-    >
-      <div class="product-picture">
-        <img
-          src="${escapeHtml(imageSource)}"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        >
-        <span class="product-category-tag">
-          ${escapeHtml(CATEGORY_NAMES[item.category])}
-        </span>
-        ${badge}
-        <span class="product-image-shimmer" aria-hidden="true"></span>
-      </div>
-      <div class="product-copy">
-        <h3>${escapeHtml(item.name)}</h3>
-        <div class="product-bottom">
-          <strong class="product-price">${formatPrice(item.price)}</strong>
-          <button
-            class="add-button${productQuantity ? " has-quantity" : ""}"
-            type="button"
-            data-add-item="${escapeHtml(item.id)}"
-            aria-label="Добавить ${escapeHtml(item.name)} в заказ"
-          >
-            ${iconMarkup("plus")}
-            <span>${statusLabel}</span>
-          </button>
-        </div>
-      </div>
-      <span class="product-card-sheen" aria-hidden="true"></span>
-    </article>`;
-}
-
-function decorateProductCards() {
-  const cards = document.querySelectorAll(".product-card");
-
-  cards.forEach((card, index) => {
-    card.style.setProperty("--card-order", String(index));
+function updateCategoryCounts() {
+  $$('[data-category-count]').forEach((node) => {
+    const category = node.dataset.categoryCount;
+    const count = category === 'all' ? MENU_ITEMS.length : MENU_ITEMS.filter((item) => item.category === category).length;
+    node.textContent = String(count);
   });
+}
+
+function updateFilterReset() {
+  const hasFilters = state.category !== 'all' || Boolean(state.query.trim());
+  $('#clearFilters')?.classList.toggle('hidden', !hasFilters);
+  $('#searchClear')?.classList.toggle('hidden', !state.query);
 }
 
 function setCategory(category) {
-  if (!CATEGORY_ORDER.includes(category)) {
-    return;
-  }
-
+  if (category !== 'all' && !CATEGORY_NAMES[category]) return;
   state.category = category;
-
-  document.querySelectorAll("[data-category]").forEach((button) => {
-    const isSelected = button.dataset.category === category;
-
-    button.classList.toggle("is-active", isSelected);
-    button.setAttribute("aria-pressed", String(isSelected));
+  $$('[data-category]').forEach((button) => {
+    const active = button.dataset.category === category;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
   });
-
   renderMenu();
 }
 
-function updateCategoryCounts() {
-  const counts = {
-    all: MENU_ITEMS.length,
-    shawarma: 0,
-    grill: 0,
-    bakery: 0,
-    drink: 0,
-  };
-
-  MENU_ITEMS.forEach((item) => {
-    counts[item.category] += 1;
-  });
-
-  Object.entries(counts).forEach(([category, count]) => {
-    const countNode = document.querySelector(`[data-category-count="${category}"]`);
-
-    if (countNode) {
-      countNode.textContent = String(count);
-    }
-  });
-}
-
-function toggleClearFilters(hasFilters) {
-  const clearButton = document.querySelector("#clearFilters");
-
-  if (clearButton) {
-    clearButton.classList.toggle("hidden", !hasFilters);
-  }
-}
-
-function updateSearchClearButton() {
-  const clearButton = document.querySelector("#searchClear");
-
-  if (clearButton) {
-    clearButton.classList.toggle("hidden", !state.query);
-  }
-}
-
-function clearAllFilters() {
-  state.category = "all";
-  state.query = "";
-  state.sort = "default";
-
-  const input = document.querySelector("#menuSearch");
-  const sort = document.querySelector("#menuSort");
-
-  if (input) {
-    input.value = "";
-  }
-
-  if (sort) {
-    sort.value = "default";
-  }
-
-  const defaultCategory = document.querySelector('[data-category="all"]');
-
-  document.querySelectorAll("[data-category]").forEach((button) => {
-    const isDefault = button === defaultCategory;
-
-    button.classList.toggle("is-active", isDefault);
-    button.setAttribute("aria-pressed", String(isDefault));
-  });
-
-  renderMenu();
+function clearFilters() {
+  state.category = 'all';
+  state.query = '';
+  state.sort = 'default';
+  const search = $('#menuSearch');
+  if (search) search.value = '';
+  const sort = $('#menuSort');
+  if (sort) sort.value = 'default';
+  setCategory('all');
 }
 
 function bindMenuControls() {
-  document.querySelectorAll("[data-category]").forEach((button) => {
-    button.addEventListener("click", () => {
-      setCategory(button.dataset.category);
-    });
-  });
-
-  const searchInput = document.querySelector("#menuSearch");
-
-  searchInput?.addEventListener("input", () => {
-    state.query = searchInput.value;
+  $$('.category-tab').forEach((button) => button.addEventListener('click', () => setCategory(button.dataset.category)));
+  $('#menuSearch')?.addEventListener('input', (event) => {
+    state.query = event.currentTarget.value;
     renderMenu();
   });
-
-  searchInput?.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !searchInput.value) {
-      return;
+  $('#menuSearch')?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.currentTarget.value = '';
+      state.query = '';
+      renderMenu();
     }
-
-    searchInput.value = "";
-    state.query = "";
-    renderMenu();
   });
-
-  document.querySelector("#searchClear")?.addEventListener("click", () => {
-    if (!searchInput) {
-      return;
-    }
-
-    searchInput.value = "";
-    state.query = "";
+  $('#searchClear')?.addEventListener('click', () => {
+    state.query = '';
+    if ($('#menuSearch')) $('#menuSearch').value = '';
     renderMenu();
-    searchInput.focus();
+    $('#menuSearch')?.focus();
   });
-
-  document.querySelector("#clearFilters")?.addEventListener("click", clearAllFilters);
-  document.querySelector("#menuSort")?.addEventListener("change", (event) => {
+  $('#clearFilters')?.addEventListener('click', clearFilters);
+  $('#menuSort')?.addEventListener('change', (event) => {
     state.sort = event.currentTarget.value;
     renderMenu();
   });
 }
 
-/* -------------------------------------------------------------------------- */
-/* Cart data and card-level quantity feedback                                 */
-/* -------------------------------------------------------------------------- */
-function saveCart() {
-  saveCartToStorage();
-  renderCart();
+function setQuantity(id, delta, sourceButton) {
+  const item = getProduct(id);
+  if (!item) return;
+  const quantity = Math.max(0, Math.min(99, (state.cart[id] || 0) + delta));
+  if (quantity) state.cart[id] = quantity;
+  else delete state.cart[id];
+  saveStoredCart();
   renderMenu();
-  updateCartBadges(true);
-}
-
-function addToCart(productId, button = null) {
-  const product = findProduct(productId);
-
-  if (!product) {
-    return;
-  }
-
-  state.cart[productId] = Math.min((state.cart[productId] || 0) + 1, 99);
-  saveCart();
-  showToast(`${product.name} добавлена в заказ`);
-
-  if (button) {
-    button.classList.add("is-added");
-    window.setTimeout(() => {
-      if (button.isConnected) {
-        button.classList.remove("is-added");
-      }
-    }, 550);
-  }
-}
-
-function changeQuantity(productId, difference) {
-  if (!findProduct(productId)) {
-    return;
-  }
-
-  const nextQuantity = (state.cart[productId] || 0) + difference;
-
-  if (nextQuantity <= 0) {
-    delete state.cart[productId];
-  } else {
-    state.cart[productId] = Math.min(nextQuantity, 99);
-  }
-
-  saveCart();
-}
-
-function removeFromCart(productId) {
-  if (!Object.hasOwn(state.cart, productId)) {
-    return;
-  }
-
-  delete state.cart[productId];
-  saveCart();
-  showToast("Позиция удалена из заказа");
-}
-
-function updateCartBadges(animate = false) {
-  const totalQuantity = quantityInCart();
-  const totalPrice = subtotalInCart();
-
-  document.querySelectorAll("[data-cart-count]").forEach((node) => {
-    node.textContent = formatCount(totalQuantity);
-
-    if (animate) {
-      node.classList.remove("is-bumping");
-      void node.offsetWidth;
-      node.classList.add("is-bumping");
-    }
-  });
-
-  document.querySelectorAll("[data-cart-total]").forEach((node) => {
-    node.textContent = formatPrice(totalPrice);
-  });
-}
-
-/* -------------------------------------------------------------------------- */
-/* Cart renderer, quick add-ons and checkout summary                          */
-/* -------------------------------------------------------------------------- */
-function renderCart() {
-  const cartContent = document.querySelector("#cartContent");
-  const checkoutArea = document.querySelector("#checkoutArea");
-
-  if (!cartContent || !checkoutArea) {
-    return;
-  }
-
-  const cartEntries = getValidCartEntries();
-
-  updateCartBadges();
-  checkoutArea.classList.toggle("hidden", cartEntries.length === 0);
-
-  if (!cartEntries.length) {
-    cartContent.innerHTML = renderEmptyCart();
-    return;
-  }
-
-  cartContent.innerHTML = `
-    <div class="cart-items">
-      ${cartEntries.map(renderCartLine).join("")}
-    </div>
-    ${renderCartSuggestions()}
-    <div class="cart-total">
-      <span>Итого за блюда</span>
-      <strong>${formatPrice(subtotalInCart())}</strong>
-    </div>
-    <p class="cart-hours-note">
-      <svg class="icon"><use href="#i-clock"/></svg>
-      Доставка · ежедневно 09:00–21:30
-    </p>`;
-}
-
-function getValidCartEntries() {
-  return Object.entries(state.cart).filter(([productId, quantity]) => {
-    return Boolean(findProduct(productId)) && quantity > 0;
-  });
-}
-
-function renderEmptyCart() {
-  return `
-    <div class="cart-empty">
-      <span class="cart-empty-emblem">${iconMarkup("bag")}</span>
-      <strong>Корзина пока пуста</strong>
-      <span>Добавь любимые позиции из меню — соберём заказ.</span>
-      <a href="#menu" data-close-cart>Перейти к меню ${iconMarkup("arrow")}</a>
-    </div>`;
-}
-
-function renderCartLine([productId, quantity]) {
-  const product = findProduct(productId);
-
-  if (!product) {
-    return "";
-  }
-
-  return `
-    <article class="cart-line" data-cart-line="${escapeHtml(productId)}">
-      <div class="cart-line-main">
-        <strong class="cart-line-title">${escapeHtml(product.name)}</strong>
-        <small class="cart-line-unit">${formatPrice(product.price)} за позицию</small>
-      </div>
-      <strong class="cart-line-price">
-        ${formatPrice(product.price * quantity)}
-      </strong>
-      <div class="quantity-control" aria-label="Количество">
-        <button
-          type="button"
-          data-quantity="-1"
-          data-item-id="${escapeHtml(productId)}"
-          aria-label="Уменьшить количество ${escapeHtml(product.name)}"
-        >${iconMarkup("minus")}</button>
-        <span aria-live="polite">${quantity}</span>
-        <button
-          type="button"
-          data-quantity="1"
-          data-item-id="${escapeHtml(productId)}"
-          aria-label="Увеличить количество ${escapeHtml(product.name)}"
-        >${iconMarkup("plus")}</button>
-      </div>
-      <button
-        class="remove-line"
-        type="button"
-        data-remove-item="${escapeHtml(productId)}"
-        aria-label="Удалить ${escapeHtml(product.name)} из заказа"
-      >Удалить</button>
-    </article>`;
-}
-
-function getCartRecommendations() {
-  const preferredIds = ["coffee-large", "tea", "baked-potato", "samsa"];
-
-  return preferredIds
-    .map((productId) => findProduct(productId))
-    .filter((item) => item && !state.cart[item.id])
-    .slice(0, 2);
-}
-
-function renderCartSuggestions() {
-  const suggestions = getCartRecommendations();
-
-  if (!suggestions.length) {
-    return "";
-  }
-
-  return `
-    <section class="cart-suggestions" aria-label="Добавить к заказу">
-      <div class="cart-suggestions-heading">
-        <span class="section-kicker">В пару к заказу</span>
-        <strong>Добавить ещё?</strong>
-      </div>
-      <div class="cart-suggestions-list">
-        ${suggestions
-          .map(
-            (item) => `
-          <button
-            class="suggestion-button"
-            type="button"
-            data-add-item="${escapeHtml(item.id)}"
-          >
-            <span>${escapeHtml(item.name)}</span>
-            <b>${formatPrice(item.price)}</b>
-            ${iconMarkup("plus")}
-          </button>`,
-          )
-          .join("")}
-      </div>
-    </section>`;
-}
-
-/* -------------------------------------------------------------------------- */
-/* Delivery and fixed-address pickup                                          */
-/* -------------------------------------------------------------------------- */
-function setReceiveMode(mode) {
-  if (!["delivery", "pickup"].includes(mode)) {
-    return;
-  }
-
-  state.mode = mode;
-
-  document.querySelectorAll('input[name="receiveMode"]').forEach((input) => {
-    input.checked = input.value === mode;
-  });
-
-  const usesDeliveryAddress = mode === "delivery";
-  const deliveryAddressField = document.querySelector("#deliveryAddressField");
-  const pickupAddressField = document.querySelector("#pickupAddressField");
-  const addressInput = document.querySelector("#customerAddress");
-
-  deliveryAddressField?.classList.toggle("hidden", !usesDeliveryAddress);
-  pickupAddressField?.classList.toggle("hidden", usesDeliveryAddress);
-
-  if (addressInput) {
-    addressInput.required = usesDeliveryAddress;
-  }
-
-  document.querySelectorAll(".receive-option").forEach((label) => {
-    const input = label.querySelector("input");
-    label.classList.toggle("is-selected", Boolean(input?.checked));
-  });
-}
-
-function bindReceiveModeControls() {
-  document.querySelectorAll('input[name="receiveMode"]').forEach((input) => {
-    input.addEventListener("change", () => {
-      if (input.checked) {
-        setReceiveMode(input.value);
-      }
-    });
-  });
-
-  setReceiveMode(state.mode);
-}
-
-function getBlagoveshchenskMinutes() {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: DELIVERY_TIME_ZONE,
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(new Date());
-  const hourPart = Number(parts.find((part) => part.type === "hour")?.value || 0);
-  const minutePart = Number(parts.find((part) => part.type === "minute")?.value || 0);
-
-  return hourPart * 60 + minutePart;
-}
-
-function refreshDeliveryStatus() {
-  const status = document.querySelector("#deliveryStatus");
-
-  if (!status) {
-    return;
-  }
-
-  const localMinutes = getBlagoveshchenskMinutes();
-  const isOpen =
-    localMinutes >= DELIVERY_START_MINUTES && localMinutes < DELIVERY_END_MINUTES;
-
-  status.textContent = isOpen
-    ? "Доставка · приём заказов открыт"
-    : "Доставка · заказы принимаются 09:00–21:30";
-  status.classList.toggle("is-closed", !isOpen);
-  status.setAttribute(
-    "aria-label",
-    isOpen
-      ? "Сейчас принимают заказы на доставку"
-      : "Приём заказов на доставку с 09:00 до 21:30",
-  );
-}
-
-function startDeliveryClock() {
-  refreshDeliveryStatus();
-  window.clearInterval(state.deliveryTimer);
-  state.deliveryTimer = window.setInterval(refreshDeliveryStatus, 60_000);
-}
-
-/* -------------------------------------------------------------------------- */
-/* Modal, focus and keyboard controls                                         */
-/* -------------------------------------------------------------------------- */
-function openCart(opener = document.activeElement) {
-  const modal = document.querySelector("#cartModal");
-
-  if (!modal) {
-    return;
-  }
-
-  state.returnFocusTo = opener;
   renderCart();
-  modal.classList.add("is-open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("has-overlay");
-  state.activeModal = modal;
+  animateBadges();
+  if (delta > 0) {
+    showToast(`${item.name} добавлена в заказ`);
+    sourceButton?.classList.add('is-added');
+    window.setTimeout(() => sourceButton?.classList.remove('is-added'), 450);
+  }
+}
 
-  window.requestAnimationFrame(() => {
-    modal.querySelector(".close-button")?.focus();
+function cartLine([id, quantity]) {
+  const item = getProduct(id);
+  if (!item) return '';
+  return `<article class="cart-line" data-cart-line="${escapeHTML(id)}">
+    <div class="cart-line-main"><strong class="cart-line-name">${escapeHTML(item.name)}</strong><small class="cart-line-unit">${formatPrice(item.price)} за позицию</small></div>
+    <div class="cart-quantity" aria-label="Количество">
+      <button class="quantity-button" type="button" data-quantity="-1" data-item-id="${escapeHTML(id)}" aria-label="Уменьшить количество ${escapeHTML(item.name)}"><svg class="icon"><use href="#i-minus"/></svg></button>
+      <span aria-live="polite">${quantity}</span>
+      <button class="quantity-button" type="button" data-quantity="1" data-item-id="${escapeHTML(id)}" aria-label="Увеличить количество ${escapeHTML(item.name)}"><svg class="icon"><use href="#i-plus"/></svg></button>
+    </div><strong class="cart-line-price">${formatPrice(item.price * quantity)}</strong>
+    <button class="remove-line" type="button" data-remove-item="${escapeHTML(id)}" aria-label="Удалить ${escapeHTML(item.name)} из заказа">Убрать</button>
+  </article>`;
+}
+
+function cartRecommendations() {
+  const preferred = ['tea', 'coffee-standard', 'samsa', 'baked-potato'];
+  return preferred.map(getProduct).filter((item) => item && !state.cart[item.id]).slice(0, 2);
+}
+
+function renderCartRecommendations(items) {
+  if (!items.length) return '';
+  return `<section class="cart-suggestions"><strong class="cart-suggestions-title">Можно добавить</strong><div class="cart-suggestion-list">${items.map((item) => `<button type="button" data-add-item="${escapeHTML(item.id)}">${escapeHTML(item.name)} · ${formatPrice(item.price)} <svg class="icon"><use href="#i-plus"/></svg></button>`).join('')}</div></section>`;
+}
+
+function renderCart() {
+  const content = $('#cartContent');
+  const checkout = $('#checkoutArea');
+  if (!content || !checkout) return;
+  const count = getCartQuantity();
+  const total = getCartSubtotal();
+  $$('[data-cart-count]').forEach((node) => { node.textContent = String(count); });
+  $$('[data-cart-total]').forEach((node) => { node.textContent = formatPrice(total); });
+  checkout.classList.toggle('hidden', count === 0);
+  if (!count) {
+    content.innerHTML = `<div class="cart-empty"><strong>Пока ничего нет</strong><span>Выбери блюда в меню — они появятся здесь.</span><a href="#menu" data-close-cart>Перейти к меню <svg class="icon"><use href="#i-arrow"/></svg></a></div>`;
+    return;
+  }
+  content.innerHTML = `<div class="cart-lines">${Object.entries(state.cart).map(cartLine).join('')}</div>
+    ${renderCartRecommendations(cartRecommendations())}
+    <div class="cart-total"><span>Итого за блюда</span><strong>${formatPrice(total)}</strong></div>
+    <p class="cart-hours-note"><svg class="icon"><use href="#i-clock"/></svg> Доставка · ежедневно 09:00–21:30</p>`;
+  syncReceiveMode();
+}
+
+function animateBadges() {
+  $$('[data-cart-count]').forEach((node) => {
+    node.classList.remove('is-bumping');
+    void node.offsetWidth;
+    node.classList.add('is-bumping');
   });
 }
 
-function closeCart(restoreFocus = true) {
-  const modal = document.querySelector("#cartModal");
+function setReceiveMode(mode) {
+  if (!['delivery', 'pickup'].includes(mode)) return;
+  state.mode = mode;
+  syncReceiveMode();
+}
 
-  if (!modal) {
-    return;
-  }
+function syncReceiveMode() {
+  $$('input[name="receiveMode"]').forEach((input) => { input.checked = input.value === state.mode; });
+  const delivery = state.mode === 'delivery';
+  $('#addressField')?.classList.toggle('hidden', !delivery);
+  $('#pickupField')?.classList.toggle('hidden', delivery);
+  const address = $('#customerAddress');
+  if (address) address.required = delivery;
+}
 
-  modal.classList.remove("is-open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("has-overlay");
-  state.activeModal = null;
+function bindReceiveMode() {
+  $$('input[name="receiveMode"]').forEach((input) => input.addEventListener('change', () => {
+    if (input.checked) setReceiveMode(input.value);
+  }));
+  syncReceiveMode();
+}
 
-  if (
-    restoreFocus &&
-    state.returnFocusTo instanceof HTMLElement &&
-    state.returnFocusTo.isConnected
-  ) {
-    state.returnFocusTo.focus({ preventScroll: true });
+function showModal(modal, opener) {
+  if (!modal) return;
+  if (state.modal && state.modal !== modal) closeModal(state.modal, false);
+  state.previousFocus = opener || document.activeElement;
+  state.modal = modal;
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('has-overlay');
+  window.requestAnimationFrame(() => modal.querySelector('button, input, a[href]')?.focus());
+}
+
+function closeModal(modal = state.modal, restoreFocus = true) {
+  if (!modal) return;
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden', 'true');
+  if (!$$('.modal-layer.is-open').length) document.body.classList.remove('has-overlay');
+  if (state.modal === modal) state.modal = null;
+  if (restoreFocus && state.previousFocus instanceof HTMLElement && state.previousFocus.isConnected) {
+    state.previousFocus.focus({ preventScroll: true });
   }
 }
 
-function trapModalFocus(event) {
-  if (event.key !== "Tab" || !state.activeModal) {
-    return;
-  }
+function openCart(opener) {
+  renderCart();
+  showModal($('#cartModal'), opener);
+}
 
-  const focusable = [
-    ...state.activeModal.querySelectorAll(
-      "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])",
-    ),
-  ].filter((node) => !isHidden(node));
+function openProduct(id, opener) {
+  const item = getProduct(id);
+  if (!item) return;
+  const image = $('#productModalImage');
+  image.src = PRODUCT_IMAGES[item.visual];
+  image.alt = `Иллюстрация блюда: ${item.name}`;
+  $('#productModalTag').textContent = CATEGORY_NAMES[item.category];
+  $('#productModalTitle').textContent = item.name;
+  $('#productModalDescription').textContent = 'Позиция из меню киоска. Состав и наличие можно уточнить у оператора по телефону.';
+  $('#productModalPrice').textContent = formatPrice(item.price);
+  $('#productModalAdd').dataset.addItem = item.id;
+  showModal($('#productModal'), opener);
+}
 
-  if (!focusable.length) {
-    return;
-  }
+function bindDocumentActions() {
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+    const add = target.closest('[data-add-item]');
+    if (add) {
+      const id = add.dataset.addItem;
+      setQuantity(id, 1, add);
+      if (add.closest('#productModal')) closeModal($('#productModal'));
+      return;
+    }
+    const quantity = target.closest('[data-quantity]');
+    if (quantity) {
+      setQuantity(quantity.dataset.itemId, Number(quantity.dataset.quantity));
+      return;
+    }
+    const remove = target.closest('[data-remove-item]');
+    if (remove) {
+      delete state.cart[remove.dataset.removeItem];
+      saveStoredCart();
+      renderMenu();
+      renderCart();
+      return;
+    }
+    const open = target.closest('[data-open-cart]');
+    if (open) {
+      openCart(open);
+      return;
+    }
+    const product = target.closest('[data-open-product]');
+    if (product) {
+      openProduct(product.dataset.openProduct, product);
+      return;
+    }
+    if (target.closest('[data-close-cart]')) {
+      closeModal($('#cartModal'));
+      return;
+    }
+    if (target.closest('[data-close-product]')) {
+      closeModal($('#productModal'));
+      return;
+    }
+    if (target.classList.contains('modal-layer')) closeModal(target);
+  });
 
-  const firstElement = focusable[0];
-  const lastElement = focusable[focusable.length - 1];
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (state.modal) closeModal(state.modal);
+      closeMobileNavigation();
+    }
+    if (event.key === 'Tab' && state.modal) trapFocus(event);
+  });
+}
 
-  if (event.shiftKey && document.activeElement === firstElement) {
+function trapFocus(event) {
+  const nodes = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])', state.modal)
+    .filter((node) => !node.closest('.hidden') && node.getClientRects().length);
+  if (!nodes.length) return;
+  const first = nodes[0];
+  const last = nodes[nodes.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
     event.preventDefault();
-    lastElement.focus();
-  } else if (!event.shiftKey && document.activeElement === lastElement) {
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
     event.preventDefault();
-    firstElement.focus();
+    first.focus();
   }
 }
 
-function bindGlobalClickEvents() {
-  document.addEventListener("click", (event) => {
-    const eventTarget = event.target;
-
-    if (!(eventTarget instanceof Element)) {
-      return;
-    }
-
-    const addButton = eventTarget.closest("[data-add-item]");
-
-    if (addButton) {
-      addToCart(addButton.dataset.addItem, addButton);
-      return;
-    }
-
-    const quantityButton = eventTarget.closest("[data-quantity]");
-
-    if (quantityButton) {
-      changeQuantity(
-        quantityButton.dataset.itemId,
-        Number(quantityButton.dataset.quantity),
-      );
-      return;
-    }
-
-    const removeButton = eventTarget.closest("[data-remove-item]");
-
-    if (removeButton) {
-      removeFromCart(removeButton.dataset.removeItem);
-      return;
-    }
-
-    const openButton = eventTarget.closest("[data-open-cart]");
-
-    if (openButton) {
-      openCart(openButton);
-      return;
-    }
-
-    if (eventTarget.closest("[data-close-cart]")) {
-      closeCart();
-      return;
-    }
-
-    const clearButton = eventTarget.closest("[data-clear-filters]");
-
-    if (clearButton) {
-      clearAllFilters();
-      return;
-    }
-
-    if (eventTarget.classList.contains("modal-layer")) {
-      closeCart();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && state.activeModal) {
-      closeCart();
-    }
-
-    trapModalFocus(event);
-  });
+function bindCheckout() {
+  $('#checkoutForm')?.addEventListener('submit', submitOrder);
+  $('#customerPhone')?.addEventListener('input', normalizePhoneInput);
 }
 
-/* -------------------------------------------------------------------------- */
-/* Navigation, FAQ and small interactions                                     */
-/* -------------------------------------------------------------------------- */
-function bindMobileNavigation() {
-  const toggle = document.querySelector("#menuToggle");
-  const nav = document.querySelector("#mobileNav");
-
-  if (!toggle || !nav) {
-    return;
-  }
-
-  toggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("is-open");
-
-    toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
-  });
-
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      closeMobileNavigation(toggle, nav);
-    });
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!nav.classList.contains("is-open")) {
-      return;
-    }
-
-    const target = event.target;
-
-    if (!(target instanceof Element)) {
-      return;
-    }
-
-    if (target.closest("#mobileNav") || target.closest("#menuToggle")) {
-      return;
-    }
-
-    closeMobileNavigation(toggle, nav);
-  });
+function normalizePhoneInput(event) {
+  const input = event.currentTarget;
+  const digits = input.value.replace(/\D/g, '').slice(0, 11);
+  if (!digits) return;
+  input.dataset.digits = digits;
 }
 
-function closeMobileNavigation(toggle, nav) {
-  nav.classList.remove("is-open");
-  toggle.setAttribute("aria-expanded", "false");
-  toggle.setAttribute("aria-label", "Открыть меню");
-}
-
-function bindFaqAccordion() {
-  document.querySelectorAll(".faq-item").forEach((item) => {
-    item.addEventListener("toggle", () => {
-      if (!item.open) {
-        return;
-      }
-
-      document.querySelectorAll(".faq-item").forEach((otherItem) => {
-        if (otherItem !== item) {
-          otherItem.open = false;
-        }
-      });
-    });
-  });
-}
-
-function bindCheckoutForm() {
-  document.querySelector("#checkoutForm")?.addEventListener("submit", submitOrder);
+function buildOrderMessage(data) {
+  const lines = Object.entries(state.cart).map(([id, quantity]) => {
+    const item = getProduct(id);
+    return item ? `• ${item.name} × ${quantity} — ${formatPrice(item.price * quantity)}` : '';
+  }).filter(Boolean);
+  const delivery = data.get('receiveMode') === 'delivery';
+  const address = delivery ? String(data.get('address') || '').trim() : BUSINESS.address;
+  const name = String(data.get('name') || '').trim();
+  const phone = String(data.get('phone') || '').trim();
+  const comment = String(data.get('comment') || '').trim();
+  return [
+    'Здравствуйте! Хочу оформить заказ в «Биг Шаурма».',
+    '',
+    ...lines,
+    '',
+    `Итого за блюда: ${formatPrice(getCartSubtotal())}`,
+    `Получение: ${delivery ? 'Доставка' : 'Самовывоз'}`,
+    `Адрес: ${address}`,
+    `Имя: ${name}`,
+    `Телефон: ${phone}`,
+    comment ? `Комментарий: ${comment}` : '',
+    '',
+    'Доставка принимается ежедневно с 09:00 до 21:30. Самовывоз: круглосуточно.',
+  ].filter((line) => line !== '').join('\n');
 }
 
 function submitOrder(event) {
   event.preventDefault();
-
-  if (!quantityInCart()) {
-    showToast("Сначала добавь блюда в заказ");
+  if (!getCartQuantity()) {
+    showToast('Сначала добавь блюда в заказ');
     return;
   }
-
   const form = event.currentTarget;
-
-  if (!form.reportValidity()) {
-    return;
-  }
-
-  const formData = new FormData(form);
-  const message = buildOrderMessage(formData);
-  const whatsappUrl = createWhatsAppUrl(message);
-
-  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-  showToast("Проверь заказ и отправь сообщение оператору в WhatsApp");
+  if (!form.reportValidity()) return;
+  const data = new FormData(form);
+  const message = buildOrderMessage(data);
+  const href = `https://wa.me/${BUSINESS.phone}?text=${encodeURIComponent(message)}`;
+  window.open(href, '_blank', 'noopener,noreferrer');
+  showToast('Проверь сообщение и нажми «Отправить» в WhatsApp');
 }
 
-function buildOrderMessage(formData) {
-  const orderLines = Object.entries(state.cart)
-    .map(([productId, quantity]) => {
-      const product = findProduct(productId);
-
-      if (!product) {
-        return "";
-      }
-
-      const lineTotal = product.price * quantity;
-
-      return `• ${product.name} × ${quantity} — ${formatPrice(lineTotal)}`;
-    })
-    .filter(Boolean);
-
-  const pickupSelected = formData.get("receiveMode") === "pickup";
-  const receiveLabel = pickupSelected ? "Самовывоз" : "Доставка";
-  const selectedAddress = pickupSelected
-    ? PICKUP_ADDRESS
-    : String(formData.get("address") || "").trim();
-  const customerName = String(formData.get("name") || "").trim();
-  const customerPhone = String(formData.get("phone") || "").trim();
-  const paymentMethod = String(formData.get("payment") || "").trim();
-  const comment = String(formData.get("comment") || "").trim();
-
-  const messageLines = [
-    "Здравствуйте! Хочу оформить заказ в «Биг Шаурма».",
-    "",
-    ...orderLines,
-    "",
-    `Итого за блюда: ${formatPrice(subtotalInCart())}`,
-    `Получение: ${receiveLabel}`,
-    `Адрес: ${selectedAddress}`,
-    `Имя: ${customerName}`,
-    `Телефон для связи: ${customerPhone}`,
-    `Оплата: ${paymentMethod}`,
-    comment ? `Комментарий: ${comment}` : "",
-    "",
-    "Доставка: ежедневно с 09:00 до 21:30. Самовывоз: круглосуточно.",
-  ];
-
-  return messageLines.filter((line) => line !== "").join("\n");
-}
-
-function createWhatsAppUrl(message) {
-  const encodedMessage = encodeURIComponent(message);
-
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
-}
-
-/* -------------------------------------------------------------------------- */
-/* Reveal, counters and scroll progress                                       */
-/* -------------------------------------------------------------------------- */
-function observeReveals() {
-  const unrevealed = document.querySelectorAll(".reveal:not(.is-visible)");
-
-  if (!unrevealed.length) {
-    return;
-  }
-
-  if (!("IntersectionObserver" in window) || REDUCED_MOTION.matches) {
-    unrevealed.forEach((element) => element.classList.add("is-visible"));
-    return;
-  }
-
-  state.revealObserver?.disconnect();
-  state.revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    {
-      threshold: 0.08,
-      rootMargin: "0px 0px -24px 0px",
-    },
-  );
-
-  unrevealed.forEach((element) => state.revealObserver.observe(element));
-}
-
-function observeCounters() {
-  const counters = document.querySelectorAll("[data-countup]");
-
-  if (!counters.length) {
-    return;
-  }
-
-  if (!("IntersectionObserver" in window) || REDUCED_MOTION.matches) {
-    counters.forEach(setCounterFinalValue);
-    return;
-  }
-
-  state.countObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        animateCounter(entry.target);
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.45 },
-  );
-
-  counters.forEach((counter) => state.countObserver.observe(counter));
-}
-
-function setCounterFinalValue(counter) {
-  const value = Number(counter.dataset.value || 0);
-  const decimals = Number(counter.dataset.decimals || 0);
-
-  counter.textContent = formatCounterValue(value, decimals);
-}
-
-function animateCounter(counter) {
-  const endValue = Number(counter.dataset.value || 0);
-  const decimals = Number(counter.dataset.decimals || 0);
-  const duration = endValue > 100 ? 1450 : 900;
-  const startTime = performance.now();
-
-  const step = (now) => {
-    const elapsed = Math.min((now - startTime) / duration, 1);
-    const eased = 1 - Math.pow(1 - elapsed, 4);
-    const currentValue = endValue * eased;
-
-    counter.textContent = formatCounterValue(currentValue, decimals);
-
-    if (elapsed < 1) {
-      window.requestAnimationFrame(step);
-    } else {
-      setCounterFinalValue(counter);
-    }
-  };
-
-  window.requestAnimationFrame(step);
-}
-
-function formatCounterValue(value, decimals) {
-  const roundedValue = Number(value.toFixed(decimals));
-
-  if (decimals) {
-    return roundedValue.toLocaleString("ru-RU", {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
-    });
-  }
-
-  return formatCount(Math.round(roundedValue));
-}
-
-function bindScrollMotion() {
-  const header = document.querySelector("#siteHeader");
-  const backToTop = document.querySelector("#backToTop");
-  let frameRequested = false;
-
-  const update = () => {
-    const maximumScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = maximumScroll > 0 ? window.scrollY / maximumScroll : 0;
-    const normalizedProgress = Math.max(0, Math.min(progress, 1));
-
-    header?.style.setProperty("--page-progress", `${normalizedProgress * 100}%`);
-    backToTop?.classList.toggle("is-visible", window.scrollY > 720);
-
-    frameRequested = false;
-  };
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (frameRequested) {
-        return;
-      }
-
-      frameRequested = true;
-      window.requestAnimationFrame(update);
-    },
-    { passive: true },
-  );
-
-  backToTop?.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: REDUCED_MOTION.matches ? "auto" : "smooth",
-    });
-  });
-
-  update();
-}
-
-/* -------------------------------------------------------------------------- */
-/* Ember field, pointer light and product tilt                                */
-/* -------------------------------------------------------------------------- */
-function createEmberField() {
-  const field = document.querySelector("#emberField");
-
-  if (!field || REDUCED_MOTION.matches) {
-    return;
-  }
-
-  const emberCount = window.innerWidth < 760 ? 15 : 29;
-  const fragment = document.createDocumentFragment();
-
-  for (let index = 0; index < emberCount; index += 1) {
-    const ember = document.createElement("span");
-    const offset = Math.random() * 100;
-    const delay = Math.random() * -18;
-    const duration = 10 + Math.random() * 16;
-    const size = 2 + Math.random() * 4;
-    const drift = -70 + Math.random() * 140;
-
-    ember.className = "floating-ember";
-    ember.setAttribute("aria-hidden", "true");
-    ember.style.setProperty("--ember-x", `${offset}%`);
-    ember.style.setProperty("--ember-delay", `${delay}s`);
-    ember.style.setProperty("--ember-duration", `${duration}s`);
-    ember.style.setProperty("--ember-size", `${size}px`);
-    ember.style.setProperty("--ember-drift", `${drift}px`);
-    fragment.append(ember);
-  }
-
-  field.replaceChildren(fragment);
-}
-
-function bindPointerSpotlight() {
-  if (!FINE_POINTER.matches || REDUCED_MOTION.matches) {
-    return;
-  }
-
-  document.addEventListener(
-    "pointermove",
-    (event) => {
-      if (state.pointerFrame) {
-        return;
-      }
-
-      const clientX = event.clientX;
-      const clientY = event.clientY;
-
-      state.pointerFrame = window.requestAnimationFrame(() => {
-        document.documentElement.style.setProperty("--pointer-x", `${clientX}px`);
-        document.documentElement.style.setProperty("--pointer-y", `${clientY}px`);
-        state.pointerFrame = 0;
-      });
-    },
-    { passive: true },
-  );
-}
-
-function bindProductTilt() {
-  if (!FINE_POINTER.matches || REDUCED_MOTION.matches) {
-    return;
-  }
-
-  document.addEventListener(
-    "pointermove",
-    (event) => {
-      const target = event.target;
-
-      if (!(target instanceof Element)) {
-        return;
-      }
-
-      const card = target.closest(".product-card");
-
-      if (!card || card === state.lastPointerTarget) {
-        if (card) {
-          updateProductTilt(card, event);
-        }
-        return;
-      }
-
-      resetProductTilt(state.lastPointerTarget);
-      state.lastPointerTarget = card;
-      updateProductTilt(card, event);
-    },
-    { passive: true },
-  );
-
-  document.addEventListener(
-    "pointerleave",
-    (event) => {
-      if (event.target instanceof Element && event.target.matches(".product-card")) {
-        resetProductTilt(event.target);
-        state.lastPointerTarget = null;
-      }
-    },
-    true,
-  );
-}
-
-function updateProductTilt(card, event) {
-  if (!card) {
-    return;
-  }
-
-  const bounds = card.getBoundingClientRect();
-  const positionX = (event.clientX - bounds.left) / bounds.width;
-  const positionY = (event.clientY - bounds.top) / bounds.height;
-  const rotateY = (positionX - 0.5) * 4;
-  const rotateX = (0.5 - positionY) * 4;
-
-  card.style.setProperty("--tilt-x", `${rotateX}deg`);
-  card.style.setProperty("--tilt-y", `${rotateY}deg`);
-  card.style.setProperty("--shine-x", `${positionX * 100}%`);
-  card.style.setProperty("--shine-y", `${positionY * 100}%`);
-}
-
-function resetProductTilt(card) {
-  if (!card) {
-    return;
-  }
-
-  card.style.removeProperty("--tilt-x");
-  card.style.removeProperty("--tilt-y");
-}
-
-/* -------------------------------------------------------------------------- */
-/* Toasts, FAQ and responsive event wiring                                   */
-/* -------------------------------------------------------------------------- */
 function showToast(message) {
-  const toast = document.querySelector("#toast");
-
-  if (!toast) {
-    return;
-  }
-
+  const toast = $('#toast');
+  if (!toast) return;
   toast.textContent = message;
-  toast.classList.add("is-visible");
+  toast.classList.add('is-visible');
   window.clearTimeout(state.toastTimer);
-  state.toastTimer = window.setTimeout(() => {
-    toast.classList.remove("is-visible");
-  }, 2300);
+  state.toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2600);
 }
 
-function bindReducedMotionPreference() {
-  REDUCED_MOTION.addEventListener?.("change", (event) => {
-    if (event.matches) {
-      state.revealObserver?.disconnect();
-      state.countObserver?.disconnect();
-      document.querySelectorAll(".reveal").forEach((element) => {
-        element.classList.add("is-visible");
-      });
-      document.querySelectorAll("[data-countup]").forEach(setCounterFinalValue);
-    }
+function bindMobileNavigation() {
+  const toggle = $('#menuToggle');
+  const nav = $('#mobileNav');
+  if (!toggle || !nav) return;
+  toggle.addEventListener('click', () => {
+    const open = !nav.classList.contains('is-open');
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  });
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) closeMobileNavigation();
+  });
+  document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMobileNavigation();
   });
 }
 
-function bindPointerPreference() {
-  FINE_POINTER.addEventListener?.("change", (event) => {
-    if (!event.matches) {
-      resetProductTilt(state.lastPointerTarget);
-      state.lastPointerTarget = null;
-    }
-  });
+function closeMobileNavigation() {
+  const nav = $('#mobileNav');
+  const toggle = $('#menuToggle');
+  nav?.classList.remove('is-open');
+  toggle?.setAttribute('aria-expanded', 'false');
+  toggle?.setAttribute('aria-label', 'Открыть меню');
 }
 
-function setupCartState() {
-  updateCategoryCounts();
-  renderCart();
-  updateCartBadges();
+function bindFaq() {
+  $$('.faq-item').forEach((item) => item.addEventListener('toggle', () => {
+    if (!item.open) return;
+    $$('.faq-item').forEach((other) => { if (other !== item) other.open = false; });
+  }));
 }
 
-function bindAllSiteInteractions() {
-  bindMenuControls();
-  bindGlobalClickEvents();
-  bindMobileNavigation();
-  bindReceiveModeControls();
-  bindFaqAccordion();
-  bindCheckoutForm();
-  bindScrollMotion();
-  bindPointerSpotlight();
-  bindProductTilt();
-  bindReducedMotionPreference();
-  bindPointerPreference();
-}
-
-function initializeBigShawarma() {
-  if (state.introPlayed) {
+function observeReveals() {
+  const pending = $$('.reveal:not(.is-visible)');
+  if (!pending.length) return;
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+    pending.forEach((item) => item.classList.add('is-visible'));
     return;
   }
-
-  state.introPlayed = true;
-  renderMenu();
-  setupCartState();
-  bindAllSiteInteractions();
-  observeReveals();
-  observeCounters();
-  createEmberField();
-  startDeliveryClock();
+  if (!state.revealObserver) {
+    state.revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+  }
+  pending.forEach((item) => state.revealObserver.observe(item));
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeBigShawarma, {
-    once: true,
+function bindScrollEffects() {
+  const header = $('#siteHeader');
+  const back = $('#backToTop');
+  const update = () => {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    const progress = total > 0 ? Math.min(100, scrollY / total * 100) : 0;
+    header?.style.setProperty('--scroll-progress', `${progress}%`);
+    back?.classList.toggle('is-visible', scrollY > 600);
+    state.scrollFrame = 0;
+  };
+  window.addEventListener('scroll', () => {
+    if (!state.scrollFrame) state.scrollFrame = requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+  back?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' }));
+}
+
+function updateDeliveryStatus() {
+  const status = $('#deliveryStatus');
+  if (!status) return;
+  const formatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: BUSINESS.zone,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
   });
+  const parts = formatter.formatToParts(new Date());
+  const hour = Number(parts.find((part) => part.type === 'hour')?.value || 0);
+  const minute = Number(parts.find((part) => part.type === 'minute')?.value || 0);
+  const now = hour * 60 + minute;
+  const open = now >= BUSINESS.deliveryStart && now < BUSINESS.deliveryEnd;
+  status.textContent = open ? 'Доставка принимает заказы сейчас' : 'Доставка · ежедневно 09:00–21:30';
+  status.closest('.topline-delivery')?.classList.toggle('is-open', open);
+}
+
+function bindClock() {
+  updateDeliveryStatus();
+  state.statusTimer = window.setInterval(updateDeliveryStatus, 60_000);
+}
+
+function bindQuantityKeyboard() {
+  document.addEventListener('keydown', (event) => {
+    if (!(event.target instanceof HTMLElement)) return;
+    if (event.target.matches('input, textarea, select, button, a')) return;
+    const categoryKeys = { '1': 'all', '2': 'shawarma', '3': 'grill', '4': 'bakery', '5': 'drink' };
+    if (categoryKeys[event.key]) setCategory(categoryKeys[event.key]);
+    if (event.key === '/' && $('#menuSearch')) {
+      event.preventDefault();
+      $('#menuSearch').focus();
+    }
+  });
+}
+
+function bindPageLinks() {
+  $$('a[href^="#"]').forEach((link) => link.addEventListener('click', (event) => {
+    const target = $(link.getAttribute('href'));
+    if (!target) return;
+    closeMobileNavigation();
+    if (link.hasAttribute('data-close-cart')) closeModal($('#cartModal'));
+  }));
+}
+
+function validateInternalLinks() {
+  $$('a[href^="#"]').forEach((link) => {
+    if (link.getAttribute('href') === '#') link.setAttribute('href', '#top');
+  });
+}
+
+function bindImageFallbacks() {
+  document.addEventListener('error', (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || image.dataset.fallbackApplied) return;
+    image.dataset.fallbackApplied = 'true';
+    image.classList.add('image-unavailable');
+    image.alt = image.alt || 'Иллюстрация недоступна';
+    image.closest('.product-photo-button')?.classList.add('has-image-fallback');
+  }, true);
+}
+
+function updateDocumentMetadata() {
+  document.documentElement.dataset.ready = 'true';
+  document.body.classList.add('page-ready');
+}
+
+function renderInitialState() {
+  updateCategoryCounts();
+  renderMenu();
+  renderCart();
+}
+
+function initBigShawarma() {
+  validateInternalLinks();
+  renderInitialState();
+  bindMenuControls();
+  bindReceiveMode();
+  bindDocumentActions();
+  bindCheckout();
+  bindMobileNavigation();
+  bindFaq();
+  bindScrollEffects();
+  bindClock();
+  bindPageLinks();
+  bindQuantityKeyboard();
+  bindImageFallbacks();
+  observeReveals();
+  updateDocumentMetadata();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initBigShawarma, { once: true });
 } else {
-  initializeBigShawarma();
+  initBigShawarma();
 }
