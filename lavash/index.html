@@ -6286,7 +6286,7 @@ body.overlay-open .mobile-orderbar { visibility: hidden; }
   <button class="back-to-top" id="backTop" type="button" aria-label="Наверх"><svg class="icon"><use href="#i-arrow"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <div class="overlay" id="basketOverlay" aria-hidden="true"><section class="drawer-shell" role="dialog" aria-modal="true" aria-labelledby="basketTitle"><header class="drawer-head"><div><small>ПРЯМОЙ ЗАКАЗ · БЕЗ АГРЕГАТОРА</small><h2 id="basketTitle">Твой заказ</h2></div><button class="close-button" type="button" data-close-basket aria-label="Закрыть корзину"><svg class="icon"><use href="#i-close"/></svg></button></header><div class="basket-content" id="basketContent"></div><div class="checkout hidden" id="checkout"><form class="checkout-form" id="checkoutForm"><fieldset class="mode-fieldset"><legend>Способ получения</legend><label class="mode-label"><input type="radio" name="pickupMode" value="pickup" checked><span><svg class="icon"><use href="#i-pin"/></svg>Самовывоз</span></label><label class="mode-label"><input type="radio" name="pickupMode" value="delivery"><span><svg class="icon"><use href="#i-arrow"/></svg>Доставка</span></label></fieldset><div class="form-field" id="branchField"><label for="branchSelect">Выбери филиал самовывоза</label><select id="branchSelect" name="branch"><option value="Жорницкого, 18в · главная точка · 24/7">Жорницкого, 18в · 24/7</option><option value="Ойунского, 23 · ТЦ «Студенческие ряды»">Ойунского, 23 · ТЦ «Студенческие ряды»</option><option value="Уточнить ближайший филиал у оператора">Уточнить ближайший у оператора</option></select></div><div class="form-field hidden" id="addressField"><label for="deliveryAddress">Адрес доставки</label><input id="deliveryAddress" name="address" autocomplete="street-address" placeholder="Улица, дом, квартира" required></div><div class="form-row"><div class="form-field"><label for="guestName">Имя</label><input id="guestName" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></div><div class="form-field"><label for="guestPhone">Телефон для связи</label><input id="guestPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></div></div><div class="form-field"><label for="orderNote">Комментарий</label><textarea id="orderNote" name="comment" rows="2" placeholder="Подъезд, домофон, пожелания"></textarea></div><div class="messenger-choice" aria-label="Способ отправки заказа"><button type="button" data-send="whatsapp"><svg class="icon"><use href="#i-wa"/></svg>Открыть WhatsApp с заказом</button><button type="button" data-send="telegram"><svg class="icon"><use href="#i-tg"/></svg>Открыть Telegram с заказом</button></div><p class="handoff-note">Сообщение откроется уже заполненным данными заказа. Выберите чат Lavash и подтвердите отправку. Контакт компании пока не указан, поэтому получателя выбираете Вы.</p></form></div></section></div>
+  <div class="overlay" id="basketOverlay" aria-hidden="true"><section class="drawer-shell" role="dialog" aria-modal="true" aria-labelledby="basketTitle"><header class="drawer-head"><div><small>ЗАКАЗ · ЧАТ С ОПЕРАТОРОМ</small><h2 id="basketTitle">Твой заказ</h2></div><button class="close-button" type="button" data-close-basket aria-label="Закрыть корзину"><svg class="icon"><use href="#i-close"/></svg></button></header><div class="basket-content" id="basketContent"></div><div class="checkout hidden" id="checkout"><form class="checkout-form" id="checkoutForm"><fieldset class="mode-fieldset"><legend>Способ получения</legend><label class="mode-label"><input type="radio" name="pickupMode" value="pickup" checked><span><svg class="icon"><use href="#i-pin"/></svg>Самовывоз</span></label><label class="mode-label"><input type="radio" name="pickupMode" value="delivery"><span><svg class="icon"><use href="#i-arrow"/></svg>Доставка</span></label></fieldset><div class="form-field" id="branchField"><label for="branchSelect">Выбери филиал самовывоза</label><select id="branchSelect" name="branch"><option value="Жорницкого, 18в · главная точка · 24/7">Жорницкого, 18в · 24/7</option><option value="Ойунского, 23 · ТЦ «Студенческие ряды»">Ойунского, 23 · ТЦ «Студенческие ряды»</option><option value="Уточнить ближайший филиал у оператора">Уточнить ближайший у оператора</option></select></div><div class="form-field hidden" id="addressField"><label for="deliveryAddress">Адрес доставки</label><input id="deliveryAddress" name="address" autocomplete="street-address" placeholder="Улица, дом, квартира" required></div><div class="form-row"><div class="form-field"><label for="guestName">Имя</label><input id="guestName" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></div><div class="form-field"><label for="guestPhone">Телефон для связи</label><input id="guestPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></div></div><div class="form-field"><label for="orderNote">Комментарий</label><textarea id="orderNote" name="comment" rows="2" placeholder="Подъезд, домофон, пожелания"></textarea></div><button class="button button-acid copy-order" type="button" id="sendOrder"><svg class="icon"><use href="#i-arrow"/></svg>Скопировать заказ и открыть чат</button><p class="handoff-note">Заказ скопируется автоматически. Через 10 секунд откроется чат с оператором — вставьте сообщение и отправьте его.</p></form></div></section></div>
 
   <script>
     (() => {
@@ -6307,7 +6307,7 @@ body.overlay-open .mobile-orderbar { visibility: hidden; }
       ];
       const STORAGE_KEY = 'lavash-yakutsk-cart-v1';
       // Заполни номер из карточки в международном формате без плюса и пробелов.
-      const WHATSAPP_NUMBER = '';
+      const OPERATOR_CHAT_URL = 'https://jivo.chat/xNOZ21H3Vc';
       const PICKUP_CHOICES = [
         'Жорницкого, 18в · главная точка · 24/7',
         'Ойунского, 23 · ТЦ «Студенческие ряды»',
@@ -6321,6 +6321,7 @@ body.overlay-open .mobile-orderbar { visibility: hidden; }
         activeOverlay: null,
         returnFocus: null,
         toastTimer: 0,
+        handoffTimer: 0,
         frame: 0,
         observer: null,
       };
@@ -6558,7 +6559,7 @@ body.overlay-open .mobile-orderbar { visibility: hidden; }
         return lines.join('\n');
       }
 
-      function openMessenger(kind) {
+      async function handoffOrder() {
         const form = $('#checkoutForm');
         if (!form || !cartCount()) {
           showToast('Сначала добавь позицию в заказ');
@@ -6566,15 +6567,23 @@ body.overlay-open .mobile-orderbar { visibility: hidden; }
         }
         if (!form.reportValidity()) return;
         const message = buildOrderMessage(new FormData(form));
-        const encoded = encodeURIComponent(message);
-        const whatsappBase = WHATSAPP_NUMBER
-          ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`
-          : `https://api.whatsapp.com/send?text=${encoded}`;
-        const link = kind === 'telegram'
-          ? `https://t.me/share/url?url=&text=${encoded}`
-          : whatsappBase;
-        window.open(link, '_blank', 'noopener,noreferrer');
-        showToast('Черновик заказа открыт в выбранном мессенджере.');
+        try {
+          await copyText(message);
+        } catch {
+          showToast('Не удалось скопировать заказ. Разрешите доступ к буферу и попробуйте снова.');
+          return;
+        }
+
+        clearTimeout(state.toastTimer);
+        clearTimeout(state.handoffTimer);
+        const toast = $('#toast');
+        if (toast) {
+          toast.textContent = 'Заказ скопирован. Вставьте его в чат с оператором. Чат откроется через 10 секунд.';
+          toast.classList.add('visible');
+        }
+        state.handoffTimer = window.setTimeout(() => {
+          window.location.assign(OPERATOR_CHAT_URL);
+        }, 10000);
       }
 
       async function copyText(text) {
@@ -6593,22 +6602,6 @@ body.overlay-open .mobile-orderbar { visibility: hidden; }
           helper.remove();
           if (!copied) throw new Error('Clipboard is not available');
           return true;
-        }
-      }
-
-      async function copyOrder() {
-        if (!cartCount()) {
-          showToast('Корзина пуста');
-          return;
-        }
-        const form = $('#checkoutForm');
-        if (!form.reportValidity()) return;
-        const text = buildOrderMessage(new FormData(form));
-        try {
-          await copyText(text);
-          showToast('Текст заказа скопирован — вставь его в чат Lavash');
-        } catch {
-          showToast('Не удалось скопировать автоматически. Выбери WhatsApp или Telegram.');
         }
       }
 
@@ -6720,13 +6713,8 @@ body.overlay-open .mobile-orderbar { visibility: hidden; }
             setOverlay(false);
             return;
           }
-          const messenger = target.closest('[data-send]');
-          if (messenger) {
-            openMessenger(messenger.dataset.send);
-            return;
-          }
-          if (target.closest('#copyOrder')) {
-            copyOrder();
+          if (target.closest('#sendOrder')) {
+            handoffOrder();
             return;
           }
           if (target.id === 'basketOverlay') setOverlay(false);
