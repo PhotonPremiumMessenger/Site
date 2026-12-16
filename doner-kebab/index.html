@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171a19">
+  <meta name="description" content="Doner Kebab в Благовещенске: шаурма, донер, бургеры и горячие закуски. Круглосуточно на Политехнической, 13. Заказ через WhatsApp.">
+  <title>Doner Kebab — Благовещенск · 24/7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="header" id="top">
+    <div class="header__top"><span class="pulse"></span> BLAGOVESHCHENSK <span class="top-divider">/</span> КРУГЛОСУТОЧНО</div>
+    <div class="nav wrap">
+      <a class="brand" href="#top" aria-label="Doner Kebab — на главную"><span class="brand__mark">D<span>K</span></span><span class="brand__name">DONER<br><b>KEBAB</b></span></a>
+      <nav class="nav__links" aria-label="Навигация"><a href="#menu">Меню</a><a href="#story">О месте</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+      <a class="nav__call" href="tel:+79145644913" aria-label="Позвонить +7 914 564-49-13"><span class="call-icon">↗</span><span>+7 914 564-49-13</span></a>
+      <button class="bag-button" type="button" data-open-cart aria-label="Открыть корзину"><span class="bag-icon">＋</span><span class="bag-label">Заказ</span><b data-cart-count>0</b></button>
+      <button class="nav__mobile" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+    <nav class="mobile-links" aria-label="Мобильная навигация"><a href="#menu">Меню</a><a href="#story">О месте</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__orbit hero__orbit--one" aria-hidden="true"></div><div class="hero__orbit hero__orbit--two" aria-hidden="true"></div>
+      <div class="wrap hero__layout">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> УЛИЧНАЯ ЕДА · БЛАГОВЕЩЕНСК</p>
+          <h1>ДОНЕР.<br><em>В ЛЮБОЙ</em><br>ЧАС.</h1>
+          <p class="hero__text">Горячая шаурма, донер и стритфуд. Открыты, когда проголодался город.</p>
+          <div class="hero__actions"><a class="button button--lime" href="#menu">Выбрать блюдо <span>↘</span></a><button class="button button--ghost" type="button" data-open-cart>Корзина <span data-cart-count>0</span></button></div>
+          <div class="hero__rating"><span class="star">★</span><strong>4,9</strong><span>из 5 · 464 оценки</span><a href="https://2gis.ru/blagoveshensk/firm/70000001065979882" target="_blank" rel="noopener">Открыть 2ГИС ↗</a></div>
+        </div>
+        <div class="hero__art" role="img" aria-label="Графический знак Doner Kebab: геометрическая композиция с огненным акцентом">
+          <span class="art-stamp">DK<br><small>24 / 7</small></span>
+          <div class="art-ring art-ring--outer"></div><div class="art-ring art-ring--inner"></div>
+          <div class="art-slab"><span class="slab-top">HOT · FRESH · FAST</span><b>DONER<br><i>KEBAB</i></b><span class="slab-bottom">BLAGOVESHCHENSK / AMUR</span></div>
+          <span class="art-number">№ 01 — 24 HOURS</span>
+          <span class="art-side">OPEN ALL NIGHT</span>
+        </div>
+      </div>
+      <div class="hero__foot wrap"><span>ПОЛИТЕХНИЧЕСКАЯ, 13</span><span>01 — ВСЕГДА ОТКРЫТЫ</span><span>ЛИСТАЙТЕ ВНИЗ ↓</span></div>
+    </section>
+
+    <section class="facts" aria-label="Коротко о заведении"><div class="wrap facts__grid">
+      <article><span class="fact-label">РАБОТАЕМ</span><strong>24<span>/</span>7</strong><small>Круглосуточно</small></article>
+      <article><span class="fact-label">РЕЙТИНГ 2ГИС</span><strong>4,9<span>★</span></strong><small>464 оценки гостей</small></article>
+      <article><span class="fact-label">СРЕДНИЙ ЧЕК</span><strong>400<span> ₽</span></strong><small>По карточке 2ГИС</small></article>
+      <a href="https://2gis.ru/blagoveshensk/firm/70000001065979882" target="_blank" rel="noopener"><span class="fact-label">АДРЕС</span><strong>ПОЛИТЕХНИЧЕСКАЯ</strong><small>13 · открыть карту ↗</small></a>
+    </div></section>
+
+    <section class="menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow"><span class="eyebrow-line"></span> МЕНЮ · 01</p><h2>СОБЕРИ<br><em>СВОЙ ЗАКАЗ.</em></h2></div><p class="section-intro">Выбирай, добавляй в корзину — заказ будет собран в готовое сообщение для WhatsApp.</p></div>
+        <div class="menu-tools">
+          <div class="categories" role="group" aria-label="Категории меню">
+            <button class="category active" type="button" data-category="all" aria-pressed="true">Всё <span data-count-category="all"></span></button>
+            <button class="category" type="button" data-category="shawarma" aria-pressed="false">Шаурма <span data-count-category="shawarma"></span></button>
+            <button class="category" type="button" data-category="doner" aria-pressed="false">Донер <span data-count-category="doner"></span></button>
+            <button class="category" type="button" data-category="streetfood" aria-pressed="false">Стритфуд <span data-count-category="streetfood"></span></button>
+            <button class="category" type="button" data-category="snacks" aria-pressed="false">Закуски <span data-count-category="snacks"></span></button>
+            <button class="category" type="button" data-category="drinks" aria-pressed="false">Напитки <span data-count-category="drinks"></span></button>
+          </div>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Найти в меню" aria-label="Поиск по меню"><kbd>⌘ K</kbd></label>
+        </div>
+        <p class="menu-count" id="menuCount" aria-live="polite"></p>
+        <div class="menu-grid" id="menuGrid"></div>
+        <aside class="menu-note"><span>i</span><p>Состав блюд и актуальность цен сверяйте с меню заведения. В опубликованной карточке 2ГИС не указана граммовка; на сайте она не добавлена.</p><a href="https://2gis.ru/blagoveshensk/firm/70000001065979882/tab/prices" target="_blank" rel="noopener">Меню в 2ГИС ↗</a></aside>
+        <details class="recipe-details" id="extraRecipes"><summary>СОСТАВЫ И ЦЕНЫ ИЗ ТЕКСТОВОЙ ВЕРСИИ МЕНЮ <span>＋</span></summary><p>Часть названий не связана с составами в текстовом представлении 2ГИС. Эти строки приведены как есть и могут относиться к позициям, показанным выше; не добавляйте их в заказ без уточнения.</p><div id="extraRecipeList" class="recipe-list"></div></details>
+      </div>
+    </section>
+
+    <section class="manifesto" id="story"><div class="wrap manifesto__layout"><div class="manifesto__number">24<span>H</span></div><div class="manifesto__copy"><p class="eyebrow"><span class="eyebrow-line"></span> ПОЛИТЕХНИЧЕСКАЯ, 13 · БЛАГОВЕЩЕНСК</p><h2>ГОРОД НЕ СПИТ.<br><em>МЫ ТОЖЕ.</em></h2><p>Doner Kebab — павильон шаурмы, гамбургеров и мини-шашлыка. Забегай за быстрым перекусом в любое время суток.</p><a class="text-link" href="https://2gis.ru/blagoveshensk/firm/70000001065979882" target="_blank" rel="noopener">Найти нас на карте <span>↗</span></a><br><a class="text-link" href="https://2gis.ru/blagoveshchensk/gallery/firm/70000001065979882" target="_blank" rel="noopener">Реальные фотографии в 2ГИС <span>↗</span></a></div><div class="manifesto__side"><span class="side-circle">OPEN<br>24/7</span><span class="side-code">50.254865° N<br>127.553012° E</span></div></div></section>
+
+    <section class="locations"><div class="wrap"><div class="section-head"><div><p class="eyebrow"><span class="eyebrow-line"></span> ТОЧКИ СЕТИ · 02</p><h2>НАЙДИ<br><em>СВОЮ.</em></h2></div><p class="section-intro">Три филиала Doner Kebab указаны в карточке 2ГИС. Расписание различается.</p></div><div class="location-grid"><a class="location-card is-current" href="https://2gis.ru/blagoveshensk/firm/70000001065979882" target="_blank" rel="noopener"><span>01 · ОСНОВНАЯ КАРТОЧКА</span><h3>Политехническая, 13</h3><p>Круглосуточно · 4,9 ★ · 464 оценки</p><b>ОТКРЫТЬ В 2ГИС ↗</b></a><a class="location-card" href="https://2gis.ru/blagoveshensk/firm/70000001116518401" target="_blank" rel="noopener"><span>02 · ФИЛИАЛ</span><h3>50 лет Октября, 24а</h3><p>Круглосуточно · 4,6 ★ · 73 оценки</p><b>ОТКРЫТЬ В 2ГИС ↗</b></a><a class="location-card" href="https://2gis.ru/blagoveshensk/firm/70000001113498800" target="_blank" rel="noopener"><span>03 · ФИЛИАЛ</span><h3>ул. Лазо, 55</h3><p>Открывается с 09:00 · 4,8 ★ · 98 оценок</p><b>ОТКРЫТЬ В 2ГИС ↗</b></a></div></div></section>
+
+    <section class="reviews" id="reviews"><div class="wrap"><div class="section-head section-head--reviews"><div><p class="eyebrow"><span class="eyebrow-line"></span> СЛОВА ГОСТЕЙ · 02</p><h2>УЖЕ <em>ВЫБРАЛИ.</em></h2></div><a class="text-link" href="https://2gis.ru/blagoveshensk/firm/70000001065979882/tab/reviews" target="_blank" rel="noopener">Все отзывы в 2ГИС ↗</a></div><div class="review-grid" id="reviewGrid"></div></div></section>
+
+    <section class="order-steps"><div class="wrap"><div class="section-head"><div><p class="eyebrow"><span class="eyebrow-line"></span> ОФОРМЛЕНИЕ · 03</p><h2>ТРИ ШАГА.<br><em>И ГОТОВО.</em></h2></div><p class="section-intro">Собери корзину и отправь заказ напрямую заведению.</p></div><div class="steps-grid"><article><b>01</b><h3>Выбери меню</h3><p>Добавь любимые позиции и укажи количество.</p></article><article><b>02</b><h3>Как получить?</h3><p>Самовывоз или доставка — оставь контактные данные.</p></article><article><b>03</b><h3>Отправь заказ</h3><p>Проверь готовое сообщение и нажми «Отправить» в WhatsApp.</p></article></div></div></section>
+  </main>
+  <footer class="footer" id="contacts"><div class="wrap footer__main"><a class="brand brand--footer" href="#top"><span class="brand__mark">D<span>K</span></span><span class="brand__name">DONER<br><b>KEBAB</b></span></a><div><span class="footer-label">АДРЕС</span><a class="footer-big" href="https://2gis.ru/blagoveshensk/firm/70000001065979882" target="_blank" rel="noopener">Политехническая, 13 ↗</a><small>Благовещенск · круглосуточно</small></div><div><span class="footer-label">ЗАКАЗ И ВОПРОСЫ</span><a class="footer-big" href="tel:+79145644913">+7 914 564-49-13</a><a class="footer-whatsapp" href="https://wa.me/79145644913" target="_blank" rel="noopener">WhatsApp ↗</a><small>Telegram в карточке 2ГИС не указан</small></div></div><div class="wrap footer__bottom"><span>DONER KEBAB · BLAGOVESHCHENSK</span><span>Информация и меню: <a href="https://2gis.ru/blagoveshchensk/firm/70000001065979882" target="_blank" rel="noopener">2ГИС ↗</a></span><a href="#top">НАВЕРХ ↑</a></div></footer>
+  <div class="mobile-order-bar"><a href="#menu">Меню ↓</a><button type="button" data-open-cart>Корзина <b data-cart-count>0</b><strong data-cart-total>0 ₽</strong></button></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="overlay" id="cartOverlay" aria-hidden="true"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="drawer__head"><div><span class="eyebrow">ВАШ ВЫБОР</span><h2 id="cartTitle">Корзина<span>.</span></h2></div><button class="close" type="button" data-close-cart aria-label="Закрыть корзину">×</button></div><div class="drawer__body" id="cartBody"></div><form class="checkout hidden" id="checkoutForm"><fieldset class="delivery-options"><legend>Способ получения</legend><label><input type="radio" name="receive" value="delivery" checked><span>Доставка</span></label><label><input type="radio" name="receive" value="pickup"><span>Самовывоз</span></label></fieldset><div class="pickup-info hidden" id="pickupInfo">Самовывоз: Благовещенск, Политехническая улица, 13</div><label class="field" id="addressWrap">Адрес доставки<input name="address" autocomplete="street-address" placeholder="Улица, дом, квартира" required></label><div class="field-row"><label class="field">Ваше имя<input name="name" autocomplete="name" placeholder="Как к вам обращаться" required></label><label class="field">Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></label></div><label class="field">Комментарий<textarea name="comment" rows="2" placeholder="Подъезд, домофон, пожелания"></textarea></label><div class="receipt" id="receipt"></div><button class="send-order" type="submit">СОБРАТЬ ЗАКАЗ В WHATSAPP <span>↗</span></button><p class="send-note">Проверьте текст и нажмите «Отправить» в WhatsApp. Заказ подтверждается заведением.</p></form></aside></div>
+</body>
+</html>
