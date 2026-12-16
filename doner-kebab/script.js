@@ -21,14 +21,6 @@
     { id: 'nuggets', name: 'Наггетсы · 6 шт.', category: 'snacks', price: 200, image: 'snacks.jpg', imageAlt: 'Визуализация шести куриных наггетсов с картофелем фри', description: 'Порция из шести наггетсов.' }
   ];
 
-  const extraRecipes = [
-    { ingredients: 'Лаваш, курица, пекинская капуста, помидор, огурец, сыр, красный лук, фирменные соусы.', price: 400 },
-    { ingredients: 'Лаваш, курица, пекинская капуста, помидор, огурец, красный лук, фирменные соусы.', price: 450 },
-    { ingredients: 'Лаваш, курица, пекинская капуста, помидор, огурец, сыр, красный лук, фирменные соусы.', price: 500 },
-    { ingredients: 'Лаваш, курица, помидор, солёный огурец, красный лук, картофель и фирменные соусы.', price: 400 },
-    { ingredients: 'Пекинская капуста, помидор, лук, картофель, солёный огурец и фирменные соусы; мясо в записи состава не указано.', price: 350 }
-  ];
-
   const beverageGroups = [
     { id: 'coffee', name: 'Кофе с собой', category: 'drinks', count: 6, prices: [100, 50], description: 'В 2ГИС указано 6 позиций по 50 и 100 ₽; конкретные названия напитков в текстовой версии меню не раскрыты.' },
     { id: 'tea', name: 'Чай с собой', category: 'drinks', count: 4, prices: [70, 50], description: 'В 2ГИС указано 4 позиции по 50 и 70 ₽; конкретные варианты в текстовой версии меню не раскрыты.' }
@@ -81,11 +73,6 @@
     let cards = visible.map((product, index) => `<article class="menu-card">${product.image ? `<div class="menu-card__visual"><img src="images/${safe(product.image)}" alt="${safe(product.imageAlt)}" loading="lazy"><span>ВИЗУАЛИЗАЦИЯ</span></div>` : ''}<div class="menu-card__top"><span class="menu-card__category">${safe(categoryName(product.category))}</span><span class="menu-card__index">DK / ${String(index + 1).padStart(2, '0')}</span></div><h3>${safe(product.name)}</h3><p>${safe(product.description)}</p><div class="menu-card__bottom"><strong class="menu-card__price">${money(product.price)}</strong><button class="add-button" type="button" data-add="${safe(product.id)}" aria-label="Добавить ${safe(product.name)} в корзину">+</button></div></article>`).join('');
     if (showDrinks) cards += beverageGroups.filter((group) => `${group.name} ${group.description}`.toLocaleLowerCase('ru').includes(query)).map((group) => `<article class="menu-card"><div class="menu-card__top"><span class="menu-card__category">НАПИТКИ · ${group.count} ПОЗИЦИЙ</span><span class="menu-card__index">DK / 0${group.id === 'coffee' ? '9' : '10'}</span></div><h3>${safe(group.name)}</h3><p>${safe(group.description)}</p><div class="menu-card__variants">${group.prices.map((price) => `<button class="variant-add" type="button" data-add-group="${group.id}" data-price="${price}">Добавить · ${money(price)}</button>`).join('')}</div></article>`).join('');
     grid.innerHTML = cards || '<p class="empty-state">Ничего не найдено. Попробуйте другой запрос.</p>';
-    const extraVisible = (activeCategory === 'all' || activeCategory === 'shawarma') && (!query || ['шаурма', 'состав', 'курица', 'лаваш', 'сыр', 'соус', 'картофель'].some((term) => term.includes(query) || query.includes(term)));
-    const extra = $('#extraRecipes');
-    if (extra) extra.classList.toggle('hidden', !extraVisible);
-    const recipeList = $('#extraRecipeList');
-    if (recipeList) recipeList.innerHTML = extraRecipes.map((recipe, index) => `<article><span>СОСТАВ ${String(index + 1).padStart(2, '0')}</span><p>${safe(recipe.ingredients)}</p><b>${money(recipe.price)}</b></article>`).join('');
   }
 
   function renderReviews() {

@@ -22,7 +22,7 @@ test('menu filters, search and real 2GIS price points are present', () => {
   }
   assert.match(html, /id="search"/);
   for (const price of [350, 400, 380, 250, 200]) assert.match(script, new RegExp(`price: ${price}`));
-  assert.match(script, /extraRecipes/);
+  assert.match(html, /Актуальный состав и вес позиций уточняйте при подтверждении заказа/);
 });
 
 test('cart contains pickup and delivery, contact fields and encoded WhatsApp order', () => {
@@ -56,7 +56,9 @@ test('catalog visualizations are local, labelled and support motion preferences'
   }
   assert.match(script, /menu-card__visual/);
   assert.match(script, /imageAlt/);
-  assert.match(html, /не фото фактической подачи/i);
+  assert.match(html, /Изображения служат иллюстрацией подачи блюд/);
+  assert.match(html, /Актуальный состав и вес позиций уточняйте при подтверждении заказа/);
+  assert.doesNotMatch(html + script, /Часть названий не связана с составами|граммовка не указана|Telegram в карточке 2ГИС не указан|extraRecipes|extraRecipeList/i);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /:focus-visible/);
 });
