@@ -50,7 +50,7 @@
   <section class="section menu-section" id="menu">
     <div class="container">
       <div class="section-heading reveal"><div><span class="eyebrow">Выбирай и добавляй</span><h2>Меню «Анис»</h2></div><p>Нажми «Добавить» у блюда — корзина посчитает заказ и покажет, сколько осталось до бесплатной доставки.</p></div>
-      <div class="menu-tools"><div class="category-list" role="tablist" aria-label="Категории меню"><button class="category active" type="button" data-filter="all">Хиты</button><button class="category" type="button" data-filter="shawarma">Шаурма</button><button class="category" type="button" data-filter="snack">Закуски</button><button class="category" type="button" data-filter="drink">Напитки</button><button class="category" type="button" data-filter="extra">Добавки</button></div><label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="menuSearch" type="search" placeholder="Найти в меню" aria-label="Поиск по меню"></label></div>
+      <div class="menu-tools"><div class="category-list" role="group" aria-label="Категории меню"><button class="category active" type="button" data-filter="all" aria-pressed="true">Хиты</button><button class="category" type="button" data-filter="shawarma" aria-pressed="false">Шаурма</button><button class="category" type="button" data-filter="snack" aria-pressed="false">Закуски</button><button class="category" type="button" data-filter="drink" aria-pressed="false">Напитки</button><button class="category" type="button" data-filter="extra" aria-pressed="false">Добавки</button></div><label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="menuSearch" type="search" placeholder="Найти в меню" aria-label="Поиск по меню"></label></div>
       <div class="results-count" id="resultsCount" aria-live="polite"></div><div class="product-grid" id="productGrid"></div>
       <p class="menu-note">В демо показана часть меню. Цены и состав блюд взяты из открытой карточки 2ГИС и требуют подтверждения перед запуском.</p>
     </div>
@@ -77,12 +77,12 @@
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
 const MENU = [
   {id:'mega',name:'Мега-шаурма',price:600,category:'shawarma',tag:'Хит',image:'images/anis-hero.jpg',alt:'Иллюстрация большой шаурмы',desc:'650 г · курица, овощи, чесночный и красный соус.'},
-  {id:'classic',name:'Стандартная шаурма',price:350,category:'shawarma',tag:'Классика',image:'images/anis-hero.jpg',alt:'Иллюстрация куриной шаурмы',desc:'Курица, свежие овощи и фирменные соусы.'},
+  {id:'classic',name:'Стандартная шаурма',price:350,category:'shawarma',tag:'Классика',image:'images/anis-standard.jpg',alt:'Иллюстрация классической куриной шаурмы',desc:'Курица, свежие овощи и фирменные соусы.'},
   {id:'chicken-cheese',name:'Чикен Чиз',price:350,category:'shawarma',tag:'Сырный вкус',image:'images/anis-cheese.jpg',alt:'Иллюстрация сырной шаурмы',desc:'Курица, сыр и мягкий сливочный соус.'},
   {id:'mexican',name:'Мексиканская шаурма',price:400,category:'shawarma',tag:'Остренькая',image:'images/anis-mexican.jpg',alt:'Иллюстрация мексиканской шаурмы',desc:'Курица, халапеньо, аджика и чесночный соус.'},
-  {id:'village',name:'Деревенская шаурма',price:400,category:'shawarma',tag:'Сытная',image:'images/anis-fries.jpg',alt:'Иллюстрация картофеля фри к шаурме',desc:'Курица, картофель фри, овощи и маринованный огурчик.'},
-  {id:'doner',name:'Донер в лепёшке',price:350,category:'shawarma',tag:'В лепёшке',image:'images/anis-hero.jpg',alt:'Иллюстрация донера',desc:'Курица, овощи и соус в мягкой лепёшке.'},
-  {id:'plate',name:'Шаурма в тарелке',price:600,category:'shawarma',tag:'Большая порция',image:'images/anis-cheese.jpg',alt:'Иллюстрация шаурмы в тарелке',desc:'Сочная курица, овощи и соус без лаваша.'},
+  {id:'village',name:'Деревенская шаурма',price:400,category:'shawarma',tag:'Сытная',image:'images/anis-village.jpg',alt:'Иллюстрация деревенской шаурмы с картофелем фри',desc:'Курица, картофель фри, овощи и маринованный огурчик.'},
+  {id:'doner',name:'Донер в лепёшке',price:350,category:'shawarma',tag:'В лепёшке',image:'images/anis-standard.jpg',alt:'Иллюстрация донера с курицей и овощами',desc:'Курица, овощи и соус в мягкой лепёшке.'},
+  {id:'plate',name:'Шаурма в тарелке',price:600,category:'shawarma',tag:'Большая порция',image:'images/anis-plate.jpg',alt:'Иллюстрация шаурмы в тарелке с картофелем и овощами',desc:'Сочная курица, овощи и соус без лаваша.'},
   {id:'fries',name:'Картофель фри',price:200,category:'snack',tag:'Закуска',image:'images/anis-fries.jpg',alt:'Иллюстрация картофеля фри',desc:'Золотистый и хрустящий картофель.'},
   {id:'nuggets',name:'Наггетсы',price:200,category:'snack',tag:'Закуска',image:'images/anis-fries.jpg',alt:'Иллюстрация куриных наггетсов',desc:'Курица в золотистой хрустящей панировке.'},
   {id:'americano',name:'Американо',price:100,category:'drink',tag:'Кофе',image:'images/anis-drinks.jpg',alt:'Иллюстрация горячего кофе',desc:'Свежесваренный кофе с насыщенным ароматом.'},
@@ -138,13 +138,13 @@ function observeReveals(){const nodes=document.querySelectorAll('.reveal:not(.vi
 
 document.addEventListener('click',event=>{
   const add=event.target.closest('[data-add],[data-quick-add]');
-  if(add){const id=add.dataset.add||add.dataset.quickAdd;cart[id]=(cart[id]||0)+1;saveCart();showToast('Добавлено в корзину');return;}
+  if(add){const id=add.dataset.add||add.dataset.quickAdd;cart[id]=(cart[id]||0)+1;saveCart();const productButton=add.closest('.product')?.querySelector('.add-btn');if(productButton){productButton.classList.add('added');productButton.innerHTML=icon('check')+'Добавлено';clearTimeout(productButton.restoreTimer);productButton.restoreTimer=setTimeout(()=>{if(productButton.isConnected){productButton.classList.remove('added');productButton.innerHTML=icon('plus')+'Добавить';}},950);}showToast('Добавлено в корзину');return;}
   const inc=event.target.closest('[data-inc]');if(inc){cart[inc.dataset.inc]=(cart[inc.dataset.inc]||0)+1;saveCart();return;}
   const dec=event.target.closest('[data-dec]');if(dec){cart[dec.dataset.dec]--;if(cart[dec.dataset.dec]<=0)delete cart[dec.dataset.dec];saveCart();return;}
   if(event.target.closest('[data-open-cart]'))openCart();
   if(event.target.closest('[data-close-cart]'))closeCart();
   if(event.target.id==='cartBackdrop')closeCart();
-  const filter=event.target.closest('[data-filter]');if(filter){activeFilter=filter.dataset.filter;document.querySelectorAll('.category').forEach(button=>button.classList.toggle('active',button===filter));renderMenu();}
+  const filter=event.target.closest('[data-filter]');if(filter){activeFilter=filter.dataset.filter;document.querySelectorAll('.category').forEach(button=>{const selected=button===filter;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});renderMenu();}
 });
 document.querySelector('#menuSearch').addEventListener('input',event=>{searchTerm=event.currentTarget.value.trim().toLocaleLowerCase('ru');renderMenu();});
 document.querySelectorAll('input[name="mode"]').forEach(input=>input.addEventListener('change',()=>{const pickup=input.checked&&input.value==='pickup';document.querySelector('#branchField').classList.toggle('hidden',!pickup);document.querySelector('#addressField').classList.toggle('hidden',pickup);document.querySelector('#customerAddress').required=!pickup;}));

@@ -4,6 +4,7 @@
   --red: #e63b2e;
   --red-dark: #c92e24;
   --yellow: #ffd34d;
+  --green: #20864f;
   --ink: #24211e;
   --muted: #77716a;
   --paper: #f6f6f3;
@@ -23,6 +24,7 @@ button, input, textarea, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; }
 a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid rgba(230,59,46,.55); outline-offset: 3px; }
 img { display: block; max-width: 100%; }
 svg { display: block; }
 .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -125,6 +127,7 @@ svg { display: block; }
 .add-btn { min-height: 39px; padding-inline: 15px; border: 0; border-radius: 999px; background: var(--red); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; font-weight: 950; cursor: pointer; transition: background .18s, transform .18s; }
 .add-btn:hover { background: var(--red-dark); transform: scale(1.035); }
 .add-btn:active { transform: scale(.96); }
+.add-btn.added { background: var(--green); }
 .add-btn .icon { width: 15px; height: 15px; }
 .empty-state { grid-column: 1/-1; padding: 38px 20px; border: 1px dashed #d6d1c7; border-radius: 17px; text-align: center; color: var(--muted); }
 .empty-state strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 17px; }
