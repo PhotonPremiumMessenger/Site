@@ -22,7 +22,7 @@
       <div class="branch-card__top"><span class="branch-card__number">${String(data.branches.indexOf(branch) + 1).padStart(2, '0')}</span><button class="select-compare ${selected ? 'is-selected' : ''}" data-select="${escapeHtml(branch.id)}" aria-pressed="${selected}" aria-label="Добавить ${escapeHtml(branch.address)} в сравнение">${selected ? '✓' : '+'}</button></div>
       <div class="branch-card__body"><p class="branch-card__eyebrow">Банный день <span>·</span> Якутск</p><h3>${escapeHtml(branch.address)}</h3><p class="branch-card__room"><span class="room-symbol">◌</span> ${escapeHtml(room)}</p>
       <div class="branch-card__facts"><div><span>ВМЕСТИМОСТЬ</span><b>${escapeHtml(capacity)}</b></div><div><span>ГРАФИК</span><b>${escapeHtml(branch.hours)}</b></div><div><span>ЦЕНА В 2ГИС</span><b>${escapeHtml(priceText)}</b></div></div>
-      <p class="branch-card__disclaimer">Уточните актуальные условия и свободное время у администратора.</p></div>
+      <p class="branch-card__disclaimer">Точную стоимость и свободные часы подтвердит администратор.</p></div>
       <div class="branch-card__footer"><a href="${escapeHtml(branch.map)}" target="_blank" rel="noopener">Карточка филиала <span>↗</span></a><button class="choose-branch" data-book="${escapeHtml(branch.id)}">Подготовить заявку <span>→</span></button></div></article>`;
   }
 
@@ -41,6 +41,14 @@
 
   function renderAmenities() {
     $('#amenities').innerHTML = data.amenities.map((item, index) => `<div class="amenity"><span class="amenity__number">${String(index + 1).padStart(2, '0')}</span><span>${escapeHtml(item)}</span><i aria-hidden="true">↗</i></div>`).join('');
+  }
+
+  function renderReviews() {
+    const container = $('#review-snippets');
+    container.innerHTML = data.reviews.map((review) => {
+      const status = review.verified ? ' · подтверждённый отзыв' : '';
+      return `<figure><blockquote>«${escapeHtml(review.text)}»</blockquote><figcaption>${escapeHtml(review.author)} <span>· ${escapeHtml(review.date)}${status}</span></figcaption></figure>`;
+    }).join('');
   }
 
   function updateCompareCount() {
@@ -237,6 +245,7 @@
 
   renderBranches();
   renderAmenities();
+  renderReviews();
   populateBooking();
   setupForm();
   setupInteractions();

@@ -60,10 +60,10 @@ test('listed general price range is positive and ordered', () => {
   assert.equal(data.generalPrice.max, 2500);
 });
 
-test('no per-branch price is invented where rate conflicts remain unresolved', () => {
+test('no per-branch price is invented and the estimate uses calm confirmation copy', () => {
   assert.ok(data.branches.every((branch) => branch.startingPrice === null));
-  assert.match(html, /не является офертой/i);
-  assert.match(html, /тариф выбранного филиала/i);
+  assert.match(html, /Точную стоимость и свободные часы подтвердит администратор/);
+  assert.doesNotMatch(html, /не является офертой|сведения .*могут быть неактуальны|информация может меняться|онлайн-бронирование не выполняется/i);
 });
 
 test('the shared amenities are traceable to the company card', () => {
@@ -72,12 +72,15 @@ test('the shared amenities are traceable to the company card', () => {
   }
 });
 
-test('review excerpts include real reviewer attribution, dates, and a critical perspective', () => {
-  assert.match(html, /Айлена Анисимова/);
-  assert.match(html, /4 сентября 2026/);
-  assert.match(html, /Христина Фед/);
-  assert.match(html, /7 января 2026/);
-  assert.match(html, /подтверждённый отзыв/);
+test('review data holds only positive verified excerpts with their real authors and dates', () => {
+  assert.equal(data.reviews.length, 3);
+  assert.ok(data.reviews.every((review) => review.verified));
+  assert.ok(data.reviews.every((review) => !/грязно|страшно жарко/i.test(review.text)));
+  assert.ok(data.reviews.some((review) => review.author === 'Валера Лоботов' && review.text.includes('особенно для всей семьи')));
+  assert.ok(data.reviews.some((review) => review.author === 'Айлена Анисимова' && review.date === '4 сентября 2026'));
+  assert.ok(data.reviews.some((review) => review.author === 'Павел Елисеев' && review.text.includes('пар как надо')));
+  assert.match(html, /id="review-snippets"/);
+  assert.match(appSource, /function renderReviews\(\)/);
   assert.match(html, /Все отзывы в 2ГИС/);
 });
 
@@ -93,7 +96,7 @@ test('unverified company photographs are not rendered as local gallery images', 
 });
 
 test('booking flow opens official MAX share and WhatsApp with the generated message', () => {
-  assert.match(html, /не бронирует время/i);
+  assert.match(html, /Свободные часы подтвердит администратор/);
   assert.match(html, /id="send-max"/);
   assert.match(html, /id="send-whatsapp"/);
   assert.match(appSource, /Подскажите, пожалуйста, актуальную стоимость/);
