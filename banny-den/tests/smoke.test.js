@@ -31,6 +31,12 @@ test('stylesheet and scripts use local relative paths', () => {
   assert.doesNotMatch(html, /(?:src|href)="\/(?:css|js)\//);
 });
 
+test('MAX and WhatsApp links are taken from the main 2GIS company card', () => {
+  assert.equal(data.contacts.whatsappPhone, '79248659590');
+  assert.match(data.contacts.maxProfile, /^https:\/\/max\.ru\/u\/[A-Za-z0-9_-]+$/);
+  assert.match(data.source, /^https:\/\/2gis\.ru\/yakutsk\/firm\//);
+});
+
 test('the source directory contains four unique Yakutsk branches', () => {
   assert.equal(data.branches.length, 4);
   assert.equal(new Set(data.branches.map((branch) => branch.id)).size, 4);
@@ -86,11 +92,14 @@ test('unverified company photographs are not rendered as local gallery images', 
   assert.doesNotMatch(html, /<img\b/i);
 });
 
-test('booking flow warns that submission is only a prepared request', () => {
+test('booking flow opens official MAX share and WhatsApp with the generated message', () => {
   assert.match(html, /не бронирует время/i);
-  assert.match(html, /Скопировать текст/);
+  assert.match(html, /id="send-max"/);
+  assert.match(html, /id="send-whatsapp"/);
   assert.match(appSource, /Подскажите, пожалуйста, актуальную стоимость/);
-  assert.match(appSource, /navigator\.clipboard\.writeText/);
+  assert.match(appSource, /encodeURIComponent\(request\)/);
+  assert.match(appSource, /https:\/\/max\.ru\/:share\?text=/);
+  assert.match(appSource, /https:\/\/wa\.me\/\$\{data\.contacts\.whatsappPhone\}\?text=/);
   assert.match(appSource, /localStorage\.setItem/);
 });
 

@@ -1,6 +1,10 @@
 /* Public facts transcribed from the linked 2GIS company card. Re-check before publishing. */
 window.BATH_DATA = {
   source: 'https://2gis.ru/yakutsk/firm/70000001093085898',
+  contacts: {
+    whatsappPhone: '79248659590',
+    maxProfile: 'https://max.ru/u/f9LHodD0cOJUfpAnA22Z53TRRODhkklSfhZNiXThQoOyRTt_H0SJ0ccFt8g'
+  },
   generalPrice: { min: 1600, max: 2500, currency: '₽', unit: 'час', note: 'Общий диапазон из карточки сети 2ГИС; тариф выбранного филиала подтвердите у администратора.' },
   rating: { score: '4,6', evaluations: 381, reviews: 257 },
   branches: [

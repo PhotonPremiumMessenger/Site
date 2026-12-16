@@ -186,31 +186,13 @@
       }
       const request = makeRequest(values);
       $('#booking-actions').hidden = false;
-      $('#form-status').textContent = 'Текст заявки готов. Проверьте детали и скопируйте его, чтобы отправить администратору выбранного филиала.';
+      $('#form-status').textContent = 'Заявка подготовлена. Выберите MAX или WhatsApp — откроется адресат с уже заполненным сообщением.';
       $('#form-status').classList.add('is-visible');
+      const encodedRequest = encodeURIComponent(request);
+      $('#send-whatsapp').href = `https://wa.me/${data.contacts.whatsappPhone}?text=${encodedRequest}`;
+      $('#send-max').href = `https://max.ru/:share?text=${encodedRequest}`;
       const saved = persistRequest(values, request);
       if (!saved) announce('Заявка готова, но браузер не разрешил сохранить её локально.');
-      $('#copy-request').dataset.request = request;
-      $('#open-2gis-chat').href = data.branches.find((branch) => branch.id === values.branchId).map;
-    });
-    $('#copy-request').addEventListener('click', async (event) => {
-      const request = event.currentTarget.dataset.request;
-      if (!request) return;
-      try {
-        await navigator.clipboard.writeText(request);
-        announce('Текст заявки скопирован. Откройте карточку филиала и отправьте его администратору.');
-      } catch (error) {
-        const temporary = document.createElement('textarea');
-        temporary.value = request;
-        temporary.setAttribute('readonly', '');
-        temporary.style.position = 'fixed';
-        temporary.style.opacity = '0';
-        document.body.append(temporary);
-        temporary.select();
-        document.execCommand('copy');
-        temporary.remove();
-        announce('Текст заявки скопирован. Откройте карточку филиала и отправьте его администратору.');
-      }
     });
     $('#booking-hours').addEventListener('input', updateEstimate);
     restoreRequest();
