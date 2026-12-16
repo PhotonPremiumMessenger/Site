@@ -48,8 +48,15 @@ test('source facts and positive review excerpts are explicit; unsupported claims
   assert.doesNotMatch(html + script, /Зейская, 169|Telegram:\s*@[A-Za-z0-9_]+/);
 });
 
-test('local asset references are valid and the CSS supports motion preferences', () => {
-  assert.doesNotMatch(html, /<img\b[^>]*src=["'](?:["']|$)/i);
+test('catalog visualizations are local, labelled and support motion preferences', () => {
+  for (const image of ['shawarma.jpg', 'burger.jpg', 'snacks.jpg']) {
+    assert.ok(fs.existsSync(path.join(root, 'images', image)), `missing ${image}`);
+    assert.ok(fs.statSync(path.join(root, 'images', image)).size > 1000, `empty ${image}`);
+    assert.ok(script.includes(`'${image}'`), `not referenced by the catalog: ${image}`);
+  }
+  assert.match(script, /menu-card__visual/);
+  assert.match(script, /imageAlt/);
+  assert.match(html, /не фото фактической подачи/i);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /:focus-visible/);
 });

@@ -11,14 +11,14 @@
 
   // Позиции и цены переписаны из карточки 2ГИС. Вес и недостающие названия не добавляются.
   const products = [
-    { id: 'shawarma-classic', name: 'Шаурма классическая', category: 'shawarma', price: 350, description: 'Лаваш, курица, помидор, огурец, красный лук, капуста, фирменные чесночный и красный соусы.' },
-    { id: 'shawarma-signature', name: 'Шаурма Фирменная', category: 'shawarma', price: 400, description: 'Фирменная шаурма с курицей и фирменным соусом. В карточке указано как блюдо заведения.' },
-    { id: 'shawarma-spicy', name: 'Шаурма Острая', category: 'shawarma', price: 380, description: 'Курица, пекинская капуста, томат, огурец, красный лук, перец чили и фирменные соусы.' },
-    { id: 'doner', name: 'Донер', category: 'doner', price: 350, description: 'Лепёшка, курица, пекинская капуста, помидор, огурец, красный лук, фирменные чесночный и красный соусы.' },
-    { id: 'hamburger', name: 'Гамбургер', category: 'streetfood', price: 250, description: 'Булка, курица, пекинская капуста, огурец, помидор, лук и фирменный соус. Состав сохранён по записи 2ГИС.' },
+    { id: 'shawarma-classic', name: 'Шаурма классическая', category: 'shawarma', price: 350, image: 'shawarma.jpg', imageAlt: 'Визуализация куриной шаурмы в поджаренном лаваше', description: 'Лаваш, курица, помидор, огурец, красный лук, капуста, фирменные чесночный и красный соусы.' },
+    { id: 'shawarma-signature', name: 'Шаурма Фирменная', category: 'shawarma', price: 400, image: 'shawarma.jpg', imageAlt: 'Визуализация фирменной шаурмы с курицей', description: 'Фирменная шаурма с курицей и фирменным соусом. В карточке указано как блюдо заведения.' },
+    { id: 'shawarma-spicy', name: 'Шаурма Острая', category: 'shawarma', price: 380, image: 'shawarma.jpg', imageAlt: 'Визуализация острой куриной шаурмы', description: 'Курица, пекинская капуста, томат, огурец, красный лук, перец чили и фирменные соусы.' },
+    { id: 'doner', name: 'Донер', category: 'doner', price: 350, image: 'shawarma.jpg', imageAlt: 'Визуализация донера с курицей и свежими овощами', description: 'Лепёшка, курица, пекинская капуста, помидор, огурец, красный лук, фирменные чесночный и красный соусы.' },
+    { id: 'hamburger', name: 'Гамбургер', category: 'streetfood', price: 250, image: 'burger.jpg', imageAlt: 'Визуализация куриного гамбургера с овощами', description: 'Булка, курица, пекинская капуста, огурец, помидор, лук и фирменный соус. Состав сохранён по записи 2ГИС.' },
     { id: 'hotdog', name: 'Хот-дог', category: 'streetfood', price: 250, description: 'Булка, копчёная сосиска, лист салата, помидор, огурец, фирменный соус и соус чили.' },
-    { id: 'fries', name: 'Картошка фри в панировке', category: 'snacks', price: 200, description: 'Горячая закуска из меню.' },
-    { id: 'nuggets', name: 'Наггетсы · 6 шт.', category: 'snacks', price: 200, description: 'Порция из шести наггетсов.' }
+    { id: 'fries', name: 'Картошка фри в панировке', category: 'snacks', price: 200, image: 'snacks.jpg', imageAlt: 'Визуализация порции картофеля фри с закуской', description: 'Горячая закуска из меню.' },
+    { id: 'nuggets', name: 'Наггетсы · 6 шт.', category: 'snacks', price: 200, image: 'snacks.jpg', imageAlt: 'Визуализация шести куриных наггетсов с картофелем фри', description: 'Порция из шести наггетсов.' }
   ];
 
   const extraRecipes = [
@@ -78,7 +78,7 @@
     }
     const count = visible.length + (showDrinks ? beverageGroups.length : 0);
     $('#menuCount').textContent = `ПОЗИЦИЙ: ${query ? count : (activeCategory === 'all' ? 22 : sourceCounts[activeCategory])}${query ? ` · ПОИСК «${safe(searchInput.value.trim())}»` : ''}`;
-    let cards = visible.map((product, index) => `<article class="menu-card"><div class="menu-card__top"><span class="menu-card__category">${safe(categoryName(product.category))}</span><span class="menu-card__index">DK / ${String(index + 1).padStart(2, '0')}</span></div><h3>${safe(product.name)}</h3><p>${safe(product.description)}</p><div class="menu-card__bottom"><strong class="menu-card__price">${money(product.price)}</strong><button class="add-button" type="button" data-add="${safe(product.id)}" aria-label="Добавить ${safe(product.name)} в корзину">+</button></div></article>`).join('');
+    let cards = visible.map((product, index) => `<article class="menu-card">${product.image ? `<div class="menu-card__visual"><img src="images/${safe(product.image)}" alt="${safe(product.imageAlt)}" loading="lazy"><span>ВИЗУАЛИЗАЦИЯ</span></div>` : ''}<div class="menu-card__top"><span class="menu-card__category">${safe(categoryName(product.category))}</span><span class="menu-card__index">DK / ${String(index + 1).padStart(2, '0')}</span></div><h3>${safe(product.name)}</h3><p>${safe(product.description)}</p><div class="menu-card__bottom"><strong class="menu-card__price">${money(product.price)}</strong><button class="add-button" type="button" data-add="${safe(product.id)}" aria-label="Добавить ${safe(product.name)} в корзину">+</button></div></article>`).join('');
     if (showDrinks) cards += beverageGroups.filter((group) => `${group.name} ${group.description}`.toLocaleLowerCase('ru').includes(query)).map((group) => `<article class="menu-card"><div class="menu-card__top"><span class="menu-card__category">НАПИТКИ · ${group.count} ПОЗИЦИЙ</span><span class="menu-card__index">DK / 0${group.id === 'coffee' ? '9' : '10'}</span></div><h3>${safe(group.name)}</h3><p>${safe(group.description)}</p><div class="menu-card__variants">${group.prices.map((price) => `<button class="variant-add" type="button" data-add-group="${group.id}" data-price="${price}">Добавить · ${money(price)}</button>`).join('')}</div></article>`).join('');
     grid.innerHTML = cards || '<p class="empty-state">Ничего не найдено. Попробуйте другой запрос.</p>';
     const extraVisible = (activeCategory === 'all' || activeCategory === 'shawarma') && (!query || ['шаурма', 'состав', 'курица', 'лаваш', 'сыр', 'соус', 'картофель'].some((term) => term.includes(query) || query.includes(term)));
