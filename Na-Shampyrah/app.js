@@ -193,10 +193,12 @@ const mobileNav = document.querySelector('#mobileNav');
 navToggle.addEventListener('click', () => {
   const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
   navToggle.setAttribute('aria-expanded', String(!isOpen));
+  mobileNav.hidden = isOpen;
   mobileNav.classList.toggle('is-open', !isOpen);
 });
 mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
   navToggle.setAttribute('aria-expanded', 'false');
+  mobileNav.hidden = true;
   mobileNav.classList.remove('is-open');
 }));
 
