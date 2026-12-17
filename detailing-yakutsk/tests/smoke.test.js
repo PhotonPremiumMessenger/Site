@@ -22,8 +22,8 @@ test('catalogue includes the four requested sections and known price points', ()
   for (const price of [19000, 18000, 100000, 9000, 2500, 1000, 3000, 1500, 500, 100]) assert.match(script, new RegExp(`price: ${price}`));
   for (const service of ['Полировка кузова', 'Химчистка салона', 'Бронеплёнка', 'Тонировка']) assert.ok(script.includes(service));
   assert.match(script, /price: null/);
-  assert.match(html, /все 11 позиций вкладки прайса/i);
-  assert.match(html, /не являются публичной офертой/i);
+  assert.match(html, /Точная стоимость зависит от состояния и класса автомобиля\./i);
+  assert.doesNotMatch(html, /все 11 позиций вкладки прайса/i);
 });
 
 test('vehicle selection drives a clearly indicative estimate and handles prices not listed by 2GIS', () => {
@@ -32,7 +32,8 @@ test('vehicle selection drives a clearly indicative estimate and handles prices 
   assert.match(script, /selected\.reduce/);
   assert.match(script, /estimatePrice/);
   assert.match(script, /estimateTime/);
-  assert.match(html, /условная модель калькулятора/i);
+  assert.match(html, /Предварительный расчёт\. Итоговую стоимость и время работы уточнит мастер после осмотра\./i);
+  assert.doesNotMatch(html, /условная модель калькулятора/i);
 });
 
 test('request form collects contact details and generates WhatsApp, MAX, or email drafts', () => {
@@ -55,10 +56,12 @@ test('verified business facts and positive review summaries link back to 2GIS', 
   assert.match(script, /tab\/reviews/);
 });
 
-test('unverified remote photos are not embedded; gallery links to the real 2GIS source', () => {
+test('gallery copy links to 2GIS without mentioning unavailable downloads or embedding unverified photos', () => {
   assert.doesNotMatch(html, /<img\s+src=/i);
   assert.doesNotMatch(script, /photo\.2gis\.com\/photo-gallery/);
   assert.doesNotMatch(script, /cachizer\d\.2gis\.com\/reviews-photos/);
+  assert.match(html, /Примеры наших работ и фотоотчёты смотрите в/);
+  assert.doesNotMatch(html, /не удалось скачать/i);
   assert.match(html, /gallery\/firm\/70000001043729391/);
   assert.match(script, /gallery-source-card/);
   assert.match(css, /prefers-reduced-motion:reduce/);
