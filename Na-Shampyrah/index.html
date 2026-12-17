@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191713">
+  <meta name="description" content="Шашлык на огне в Якутске. Меню, заказ и контакты кафе «На Шампурах».">
+  <title>На Шампурах — шашлык на огне · Якутск</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h3l2 5-2.3 1.6a15 15 0 0 0 4.7 4.7L16 12l5 2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 5c0-1.1.9-2 2-2Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.2.9-4.5 4.4 1.1 6.2-5.5-2.9-5.5 2.9 1.1-6.2-4.5-4.4 6.2-.9L12 3Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 22a8 8 0 0 0 8-8c0-3.5-2.4-6.4-5-9-.2 2.6-1.4 4.2-2.6 5.2C12 6.3 9.8 3.6 7 2c.4 4.4-3 7.6-3 12a8 8 0 0 0 8 8Z"/></symbol>
+  </svg>
+
+  <div class="topline"><div class="page-wrap topline__inner"><span><i class="live-dot"></i> ШАШЛЫК НА ОГНЕ · ЯКУТСК</span><a href="https://2gis.ru/yakutsk/firm/70000001062744893" target="_blank" rel="noopener">НА КАРТЕ 2ГИС <span>↗</span></a></div></div>
+  <header class="header" id="top">
+    <div class="page-wrap header__inner">
+      <a class="brand" href="#top" aria-label="На Шампурах — на главную"><span class="brand__mark" aria-hidden="true"><svg class="icon"><use href="#i-fire"/></svg></span><span class="brand__name">НА <b>ШАМПУРАХ</b><small>МАНГАЛ · ЯКУТСК</small></span></a>
+      <nav class="nav" aria-label="Основная навигация"><a href="#menu">Меню</a><a href="#order">Как заказать</a><a href="#contacts">Контакты</a></nav>
+      <div class="header__actions"><a class="header__phone" href="tel:+79248710181"><svg class="icon"><use href="#i-phone"/></svg><span>+7 924 871‑01‑81</span></a><button class="cart-trigger" type="button" data-open-cart aria-label="Открыть корзину"><svg class="icon"><use href="#i-bag"/></svg><span>Заказ</span><b data-cart-count>0</b></button><button class="nav-toggle" type="button" aria-label="Открыть навигацию" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button></div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация"><a href="#menu">Меню</a><a href="#order">Как заказать</a><a href="#contacts">Контакты</a><a href="tel:+79248710181">Позвонить · +7 924 871‑01‑81</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__image" role="img" aria-label="Иллюстрация шашлыка и углей"></div>
+      <div class="hero__shade"></div>
+      <div class="page-wrap hero__content">
+        <p class="eyebrow"><span>01</span> МАНГАЛ · ЧКАЛОВА, 13</p>
+        <h1 id="heroTitle">ЖАР. ДЫМ.<br><em>МЯСО.</em></h1>
+        <p class="hero__lead">Шашлык с огня — для обеда, встречи и вечера, который хочется продлить.</p>
+        <div class="hero__buttons"><a class="button button--hot" href="#menu">Выбрать из меню <svg class="icon"><use href="#i-arrow"/></svg></a><button class="button button--outline" type="button" data-open-cart><svg class="icon"><use href="#i-bag"/></svg> Корзина <span data-cart-count>0</span></button></div>
+        <a class="hero__rating" href="https://2gis.ru/yakutsk/firm/70000001062744893/tab/reviews" target="_blank" rel="noopener"><span class="rating-stars"><svg class="icon"><use href="#i-star"/></svg></span><strong>4,9</strong><span>648 оценок в 2ГИС <i>↗</i></span></a>
+      </div>
+      <div class="hero__stamp" aria-hidden="true"><span>С ЯКУТСКОГО</span><b>МАНГАЛА</b><i>62° С. Ш.</i></div>
+      <div class="hero__foot"><span>СВЕЖЕЕ С УГЛЕЙ</span><span>УЛ. ЧКАЛОВА, 13 · 2 ЭТАЖ</span><a href="#menu">ЛИСТАЙ ВНИЗ ↓</a></div>
+    </section>
+
+    <section class="fact-strip" aria-label="О заведении"><div class="page-wrap fact-strip__grid"><a class="fact" href="https://2gis.ru/yakutsk/firm/70000001062744893" target="_blank" rel="noopener"><span class="fact__label">МЫ ЗДЕСЬ</span><strong><svg class="icon"><use href="#i-pin"/></svg> Чкалова, 13</strong><small>2 этаж · открыть карту ↗</small></a><div class="fact"><span class="fact__label">КАЖДЫЙ ДЕНЬ</span><strong><svg class="icon"><use href="#i-clock"/></svg> 11:00 — 23:00</strong><small>Режим работы</small></div><a class="fact fact--call" href="tel:+79248710181"><span class="fact__label">ЗАКАЗ И ВОПРОСЫ</span><strong><svg class="icon"><use href="#i-phone"/></svg> +7 924 871‑01‑81</strong><small>Позвонить в кафе ↗</small></a></div></section>
+
+    <section class="menu-section" id="menu" aria-labelledby="menuTitle">
+      <div class="page-wrap">
+        <div class="section-heading"><div><p class="eyebrow eyebrow--dark"><span>02</span> НА ОГНЕ · В МЕНЮ</p><h2 id="menuTitle">Сначала — <em>шашлык.</em></h2></div><p>Проверенное меню UDS. Добавь порцию в заказ — сумма пересчитается сама.</p></div>
+        <div class="menu-tools">
+          <div class="category-tabs" role="group" aria-label="Фильтр по виду мяса"><button class="category-tab is-active" type="button" data-category="all" aria-pressed="true">Всё <span data-category-count="all">3</span></button><button class="category-tab" type="button" data-category="pork" aria-pressed="false">Свинина <span data-category-count="pork">2</span></button><button class="category-tab" type="button" data-category="chicken" aria-pressed="false">Курица <span data-category-count="chicken">1</span></button></div>
+          <label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="menuSearch" type="search" placeholder="Найти в меню" aria-label="Поиск по меню"><button class="search__clear" id="searchClear" type="button" aria-label="Очистить поиск" hidden><svg class="icon"><use href="#i-close"/></svg></button></label>
+        </div>
+        <div class="menu-status"><p id="menuResults" aria-live="polite">3 блюда</p><label for="menuSort">Сортировка <select id="menuSort" aria-label="Сортировка блюд"><option value="default">По меню</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="name">По названию</option></select></label></div>
+        <div class="product-grid" id="productGrid"></div>
+        <p class="menu-source">Актуальные цены и описание блюд — в <a href="https://cyst1280.uds.app/c/goods" target="_blank" rel="noopener">официальном меню UDS ↗</a></p>
+      </div>
+    </section>
+
+    <section class="order-section" id="order"><div class="page-wrap order-layout"><div class="order-intro"><p class="eyebrow"><span>03</span> ПРОСТО И БЕЗ ЛИШНИХ ШАГОВ</p><h2>Собери заказ.<br><em>Уточни детали.</em></h2><p>Положи блюда в корзину и позвони нам: подтвердим наличие, стоимость и способ получения.</p><a class="order-phone" href="tel:+79248710181"><span>ПОЗВОНИТЬ</span><b>+7 924 871‑01‑81 <i>↗</i></b></a></div><div class="order-steps"><article><span>01</span><div><h3>Выбери блюда</h3><p>Количество и общая сумма будут видны в корзине.</p></div></article><article><span>02</span><div><h3>Позвони в кафе</h3><p>Сотрудник подтвердит заказ и подскажет по получению.</p></div></article><article><span>03</span><div><h3>Забери заказ</h3><p>Адрес: ул. Чкалова, 13, 2 этаж. Доставку и её условия уточни при звонке.</p></div></article></div></div></section>
+
+    <section class="visit-section" id="contacts"><div class="page-wrap visit-layout"><div class="visit-copy"><p class="eyebrow eyebrow--dark"><span>04</span> ЗАХОДИ НА МАНГАЛ</p><h2>До встречи<br><em>у огня.</em></h2><p>«На Шампурах» — Якутск, улица Чкалова, 13, второй этаж.</p><a class="button button--dark" href="https://2gis.ru/yakutsk/firm/70000001062744893" target="_blank" rel="noopener">Открыть 2ГИС <span>↗</span></a></div><div class="visit-card"><span class="visit-card__top">НА ШАМПУРАХ <i>·</i> ЯКУТСК</span><div class="visit-card__illustration" aria-hidden="true"><span>62°</span><b>РЕСПУБЛИКА<br>САХА</b><i>ЖАР · ДЫМ · МЯСО</i></div><div class="visit-card__details"><div><span>АДРЕС</span><strong>ул. Чкалова, 13 · 2 этаж</strong></div><div><span>ГРАФИК</span><strong>Ежедневно · 11:00—23:00</strong></div><div><span>ТЕЛЕФОН</span><a href="tel:+79248710181">+7 924 871‑01‑81</a></div></div></div></div></section>
+  </main>
+
+  <footer class="footer"><div class="page-wrap footer__inner"><a class="brand brand--footer" href="#top"><span class="brand__mark" aria-hidden="true"><svg class="icon"><use href="#i-fire"/></svg></span><span class="brand__name">НА <b>ШАМПУРАХ</b><small>ЯКУТСК</small></span></a><span class="footer__note">Меню и цены могут обновляться. Перед заказом уточните детали по телефону.</span><a class="footer__map" href="https://2gis.ru/yakutsk/firm/70000001062744893" target="_blank" rel="noopener">КАРТОЧКА 2ГИС ↗</a></div><div class="page-wrap footer__bottom"><span>© <span id="year"></span> НА ШАМПУРАХ · ЯКУТСК</span><span>Иллюстрация создана для оформления, не является фото блюд.</span></div></footer>
+
+  <div class="mobile-bar"><a href="tel:+79248710181"><svg class="icon"><use href="#i-phone"/></svg> Позвонить</a><button type="button" data-open-cart><svg class="icon"><use href="#i-bag"/></svg> Корзина <span data-cart-count>0</span></button></div>
+  <div class="cart-scrim" id="cartScrim" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-modal="true" role="dialog" aria-hidden="true" inert>
+    <div class="cart-head"><div><p class="eyebrow eyebrow--dark">ВАШ ВЫБОР</p><h2 id="cartTitle">Корзина <span id="cartHeadCount">(0)</span></h2></div><button class="icon-button" id="closeCart" type="button" aria-label="Закрыть корзину"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="cart-content"><div class="cart-items" id="cartItems"></div><div class="cart-empty" id="cartEmpty"><span class="cart-empty__mark"><svg class="icon"><use href="#i-bag"/></svg></span><h3>Пока пусто</h3><p>Выбери шашлык из меню — здесь появится твой заказ.</p><button class="text-button" type="button" data-close-cart>Вернуться к меню <span>↗</span></button></div></div>
+    <div class="cart-bottom" id="cartBottom" hidden><div class="cart-total"><span>ИТОГО ПО МЕНЮ</span><strong id="cartTotal">0 ₽</strong></div><p class="cart-note">Позвони, чтобы подтвердить наличие и способ получения.</p><button class="checkout-button" type="button" id="shareOrder">Поделиться составом заказа <svg class="icon"><use href="#i-arrow"/></svg></button><a class="uds-link" href="tel:+79248710181">Позвонить в кафе · +7 924 871‑01‑81</a><a class="uds-link" href="https://cyst1280.uds.app/c/goods" target="_blank" rel="noopener">Перейти к онлайн-меню UDS ↗</a></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
