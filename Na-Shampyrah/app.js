@@ -83,6 +83,7 @@ function renderCart() {
   document.querySelectorAll('[data-cart-count]').forEach((node) => { node.textContent = count; });
   document.querySelector('#cartHeadCount').textContent = `(${count})`;
   document.querySelector('#cartTotal').textContent = formatPrice(totalPrice());
+  document.querySelector('#checkoutWhatsApp').href = `https://api.whatsapp.com/send/?phone=79248710181&text=${encodeURIComponent(orderSummary())}&type=phone_number&app_absent=0`;
   const isEmpty = count === 0;
   cartEmpty.hidden = !isEmpty;
   cartBottom.hidden = isEmpty;
@@ -132,30 +133,10 @@ function orderSummary() {
   return `Заказ в «На Шампурах», Якутск\n${lines.join('\n')}\nИтого по меню: ${formatPrice(totalPrice())}\n\nПрошу подтвердить наличие и способ получения.\nТелефон кафе: +7 924 871-01-81`;
 }
 
-async function shareOrder() {
-  const text = orderSummary();
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: 'Заказ в «На Шампурах»', text });
-    } catch (error) {
-      if (error.name !== 'AbortError') announce('Не удалось открыть меню отправки. Позвони в кафе.');
-    }
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(text);
-    announce('Заказ скопирован — вставь его в удобное приложение или позвони в кафе.');
-  } catch {
-    announce('Позвони по номеру +7 924 871‑01‑81 и назови блюда из корзины.');
-  }
-}
-
 document.querySelectorAll('[data-open-cart]').forEach((button) => button.addEventListener('click', openCart));
 document.querySelectorAll('[data-close-cart]').forEach((button) => button.addEventListener('click', closeCart));
 document.querySelector('#closeCart').addEventListener('click', closeCart);
 cartScrim.addEventListener('click', closeCart);
-document.querySelector('#shareOrder').addEventListener('click', shareOrder);
-
 document.addEventListener('click', (event) => {
   const add = event.target.closest('[data-add]');
   if (add) {
